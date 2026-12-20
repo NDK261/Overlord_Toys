@@ -69,14 +69,17 @@ export function useUser() {
   }, []);
 
   /** Cập nhật thông tin profile */
-  async function updateProfile(updates: Partial<UserProfile>) {
+  async function updateProfile(updates: Partial<Omit<UserProfile, "role" | "id">>) {
     if (!user) throw new Error("Chưa đăng nhập");
 
+    const { full_name, phone, address } = updates;
     const { error } = await supabase
       .from("profiles")
       .upsert({
         id: user.id,
-        ...updates,
+        full_name,
+        phone,
+        address,
         updated_at: new Date().toISOString(),
       });
 

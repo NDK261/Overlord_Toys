@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PaymentFactory } from "@/lib/payment/PaymentFactory";
 import { sendOrderConfirmationEmail } from "@/lib/smtp";
+import { paymentEnabled } from "@/lib/market-payment";
 
 export const dynamic = "force-dynamic";
 
@@ -19,11 +20,12 @@ export async function POST(request: NextRequest) {
       paymentMethod,
       vouchers: applied,
     } = await request.json();
-    const { uid } = await identity();
+    const actor = await identity();
+    const { uid } = actor;
     if (
       local &&
-      (await identity()).role !== "1" &&
-      (await identity()).role !== "2"
+      actor.role !== "1" &&
+      actor.role !== "2"
     )
       throw Error("FORBIDDEN");
     if (
@@ -34,7 +36,7 @@ export async function POST(request: NextRequest) {
       !customerInfo.address?.trim() ||
       !/^0[0-9]{9}$/.test(customerInfo.phone) ||
       !key ||
-      !(local ? ["cod", "sandbox"] : ["cod", "payos"]).includes(paymentMethod)
+      !paymentEnabled(paymentMethod)
     )
       throw Error("INVALID");
     const lines = items.map(({ product, quantity }) => ({
@@ -75,7 +77,7 @@ export async function POST(request: NextRequest) {
       discount,
       voucher: voucher?.code,
     });
-    if (local || order.retry)
+    if (local || paymentMethod === "sandbox" || (order.retry && (paymentMethod === "cod" || order.payment_url || order.status !== "pending")))
       return NextResponse.json({
         success: true,
         orderId: order.id,
@@ -83,7 +85,7 @@ export async function POST(request: NextRequest) {
       });
     const supabase = createAdminClient();
     const totalPrice = order.total_price;
-    const shouldSendOrderUpdates = notificationSettings?.orderUpdates !== false;
+    const shouldSendOrderUpdates = process.env.OL_EMAIL_ENABLED === "1" && notificationSettings?.orderUpdates !== false;
     // 4. Xử lý thanh toán thông qua PaymentFactory (Factory Method Pattern)
     const paymentProvider = PaymentFactory.getProvider(paymentMethod);
     const orderCode = order.pay_code;
@@ -110,10 +112,11 @@ export async function POST(request: NextRequest) {
 
     // Cập nhật URL thanh toán vào đơn hàng nếu có (dành cho PayOS, VNPay...)
     if (paymentUrl) {
-      await supabase
+      const { error } = await supabase
         .from("orders")
         .update({ payment_url: paymentUrl })
         .eq("id", order.id);
+      if (error) throw Error(error.message);
     }
 
     // Send email immediately only for COD. For PayOS, the webhook will handle it when paid.

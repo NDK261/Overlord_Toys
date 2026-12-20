@@ -240,7 +240,7 @@ export default function RegisterPage() {
 
       <div className="auth-root">
         <img
-          src="https://p-bandai.com/files/seller-products/FSP0000021002/jc2hgJ6lMjwZpzllaQEp.webp"
+          src="/laptop-gaming.svg"
           alt="" aria-hidden
           className="auth-bg-img"
         />
@@ -265,7 +265,7 @@ export default function RegisterPage() {
               <p style={{
                 fontFamily: "Inter, sans-serif", fontSize: 14,
                 color: "rgba(212,229,236,0.45)",
-              }}>Create your collector&apos;s account</p>
+              }}>Create your Overlord Laptop account</p>
             </div>
 
             {error && (
@@ -433,13 +433,13 @@ export default function RegisterPage() {
           textAlign: "right", display: "flex", flexDirection: "column", gap: 10
         }}>
           <p style={{ fontFamily: "Inter, sans-serif", fontSize: 11, letterSpacing: "0.25em", color: "rgba(111,247,232,0.45)" }}>
-            ARTIFACT_ID: G-902-RX
+            OVERLORD LAPTOP
           </p>
           <h2 style={{ fontFamily: "Plus Jakarta Sans, sans-serif", fontSize: 24, fontWeight: 800, color: "#ffffff" }}>
-            The Iron-Blooded Protocol
+            Find your next laptop
           </h2>
           <p style={{ fontFamily: "Inter, sans-serif", fontSize: 13, color: "rgba(212,229,236,0.5)", lineHeight: 1.6 }}>
-            Secure your access to exclusive high-grade models and limited edition drops before they enter the public domain.
+            Compare specifications, prices and warranties from different stores.
           </p>
         </div>
 

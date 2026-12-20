@@ -5,11 +5,11 @@ export function createAdminClient() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!supabaseServiceRoleKey) {
-    console.warn("WARNING: SUPABASE_SERVICE_ROLE_KEY is not set in environment variables. Falling back to anon key (which will likely fail due to RLS).");
+  if (!supabaseUrl || !supabaseServiceRoleKey) {
+    throw new Error("Supabase server credentials are not configured");
   }
 
-  return createClient(supabaseUrl, supabaseServiceRoleKey || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+  return createClient(supabaseUrl, supabaseServiceRoleKey, {
     auth: {
       autoRefreshToken: false,
       persistSession: false,

@@ -235,7 +235,7 @@ export default function LoginPage() {
 
       <div className="auth-root">
         <img
-          src="https://p-bandai.com/files/seller-products/FSP0000021002/jc2hgJ6lMjwZpzllaQEp.webp"
+          src="/laptop-office.svg"
           alt="" aria-hidden
           className="auth-bg-img"
         />
@@ -260,7 +260,7 @@ export default function LoginPage() {
               <p style={{
                 fontFamily: "Inter, sans-serif", fontSize: 14,
                 color: "rgba(212,229,236,0.45)",
-              }}>Access your collector&apos;s vault.</p>
+              }}>Sign in to track your laptop orders.</p>
             </div>
 
             {error && (
@@ -363,13 +363,13 @@ export default function LoginPage() {
           textAlign: "right", display: "flex", flexDirection: "column", gap: 10
         }}>
           <p style={{ fontFamily: "Inter, sans-serif", fontSize: 11, letterSpacing: "0.25em", color: "rgba(111,247,232,0.45)" }}>
-            ARTIFACT_ID: G-114-AS
+            OVERLORD LAPTOP
           </p>
           <h2 style={{ fontFamily: "Plus Jakarta Sans, sans-serif", fontSize: 24, fontWeight: 800, color: "#ffffff" }}>
-            The Aerial Perfection
+            Your laptop orders
           </h2>
           <p style={{ fontFamily: "Inter, sans-serif", fontSize: 13, color: "rgba(212,229,236,0.5)", lineHeight: 1.6 }}>
-            Verify your identity to manage your high-fidelity collection and access the private marketplace.
+            Review purchases and track each store’s delivery from your account.
           </p>
         </div>
 

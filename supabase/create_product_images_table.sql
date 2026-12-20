@@ -17,24 +17,10 @@ ALTER TABLE product_images ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Allow public read" ON product_images
   FOR SELECT USING (true);
 
--- Insert sample images for existing products
--- Gundam Aerial Full Mechanics
-INSERT INTO product_images (product_id, url, display_order) VALUES
-  ((SELECT id FROM products WHERE slug = 'gundam-aerial-full-mechanics'), 'https://picsum.photos/600/600?random=11', 0),
-  ((SELECT id FROM products WHERE slug = 'gundam-aerial-full-mechanics'), 'https://picsum.photos/600/600?random=12', 1),
-  ((SELECT id FROM products WHERE slug = 'gundam-aerial-full-mechanics'), 'https://picsum.photos/600/600?random=13', 2),
-  ((SELECT id FROM products WHERE slug = 'gundam-aerial-full-mechanics'), 'https://picsum.photos/600/600?random=14', 3);
-
--- Gundam RX-78-2 Real Grade
-INSERT INTO product_images (product_id, url, display_order) VALUES
-  ((SELECT id FROM products WHERE slug = 'gundam-rx-78-2-real-grade'), 'https://picsum.photos/600/600?random=21', 0),
-  ((SELECT id FROM products WHERE slug = 'gundam-rx-78-2-real-grade'), 'https://picsum.photos/600/600?random=22', 1),
-  ((SELECT id FROM products WHERE slug = 'gundam-rx-78-2-real-grade'), 'https://picsum.photos/600/600?random=23', 2),
-  ((SELECT id FROM products WHERE slug = 'gundam-rx-78-2-real-grade'), 'https://picsum.photos/600/600?random=24', 3);
-
--- Gundam Barbatos Master Grade
-INSERT INTO product_images (product_id, url, display_order) VALUES
-  ((SELECT id FROM products WHERE slug = 'gundam-barbatos-master-grade'), 'https://picsum.photos/600/600?random=31', 0),
-  ((SELECT id FROM products WHERE slug = 'gundam-barbatos-master-grade'), 'https://picsum.photos/600/600?random=32', 1),
-  ((SELECT id FROM products WHERE slug = 'gundam-barbatos-master-grade'), 'https://picsum.photos/600/600?random=33', 2),
-  ((SELECT id FROM products WHERE slug = 'gundam-barbatos-master-grade'), 'https://picsum.photos/600/600?random=34', 3);
+-- Reuse each laptop's thumbnail only when the gallery is empty.
+INSERT INTO product_images (product_id, url, display_order)
+SELECT p.id, p.thumbnail_url, 0
+FROM products p JOIN categories c ON c.id = p.category_id
+WHERE c.slug IN ('study', 'office', 'design', 'gaming')
+  AND NULLIF(p.thumbnail_url, '') IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id);

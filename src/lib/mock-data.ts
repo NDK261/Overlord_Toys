@@ -1,62 +1,123 @@
 import { Product } from "@/types/product";
 
+// Local examples from supabase/laptop_seed.sql.
 export const products: Product[] = [
   {
-    id: "1",
-    name: "Cyber Rex X-1",
-    slug: "cyber-rex-x-1",
-    description: "Futuristic neon-lit robot toy design on a dark industrial background with cyan and magenta accents",
-    price: 5680000,
-    stock: 50,
-    thumbnail_url: "https://lh3.googleusercontent.com/aida-public/AB6AXuCfnuMrhlgFSE9LS-rAroY6q7rBXkTrfe9UirKbqHvvy-nDv8p9YM8CiwJf8XRYxUpXKWnEP-fugpcyjlnsNKSBmVZMITG6MDMAGH5QGoXpxgbuALbAB7Wa45TBFwXdyVp1dBffGrfcODAV095eqV_rRuUc5ZdRkJRjE6k58xdpou7o8ZbKNa3xNe_efUtIw7Gr8hXWIikbeJrx2HPdFXQPElgEVWt_bXfnZY-G06TH4_eOgVPoVf-7AJnNPvJJMR_OMQ5EDy7X7h8",
-    category_id: "mecha",
-    created_at: new Date().toISOString()
+    "id": "M01",
+    "name": "Atlas Study 14",
+    "slug": "m01-atlas-study-14",
+    "price": 12500000,
+    "stock": 7,
+    "description": "Core i5 · Intel Iris Xe · RAM 16 GB · SSD 512 GB · Pin 57 Wh · 1.35 kg",
+    "thumbnail_url": "/laptop-study.svg",
+    "laptop": {
+      "sku": "M01",
+      "brand": "Atlas",
+      "cpu": "Core i5",
+      "gpu": "Intel Iris Xe",
+      "cpu_score": 56,
+      "gpu_score": 22,
+      "ram_gb": 16,
+      "ssd_gb": 512,
+      "battery_wh": 57,
+      "weight_kg": 1.35,
+      "group": "study"
+    },
+    "category_id": "study",
+    "category": {
+      "id": "study",
+      "name": "study",
+      "slug": "study"
+    },
+    "created_at": "2026-01-01T00:00:00Z"
   },
   {
-    id: "2",
-    name: "Aero Glide v3",
-    slug: "aero-glide-v3",
-    description: "Sleek high-tech drone with glowing blue lights against a dark moody studio background with atmospheric smoke",
-    price: 3290000,
-    stock: 30,
-    thumbnail_url: "https://lh3.googleusercontent.com/aida-public/AB6AXuADDPKje3HlvR1SxDfmAJjKY7mZ3SyODXfN4U22mAIhaGLqVWg-ImBxXdX8TvEk3Oqn1vZQyvPUXiHMyUpsWVXJmJrmkn47gnUnMy8DFJop64RIfCmLwv9ufTvdHVkn7KqBbC3aXxF4sfqs8LDEehmUGtQ_2vUHGzOdheA1AAuA7u6nvfhq8jQjv8WsgkzD2bFVucBT7132XmbVOdOXZQuq12ZhS7SYJgiprjq86NmtDhsLAJhXOrF-Mm-RMliogH7CzU7S9pK_iZs",
-    category_id: "drones",
-    created_at: new Date().toISOString()
+    "id": "M02",
+    "name": "Atlas Pro 15",
+    "slug": "m02-atlas-pro-15",
+    "price": 18900000,
+    "stock": 5,
+    "description": "Core i7 · GeForce RTX 3050 · RAM 16 GB · SSD 512 GB · Pin 63 Wh · 1.6 kg",
+    "thumbnail_url": "/laptop-office.svg",
+    "laptop": {
+      "sku": "M02",
+      "brand": "Atlas",
+      "cpu": "Core i7",
+      "gpu": "GeForce RTX 3050",
+      "cpu_score": 74,
+      "gpu_score": 50,
+      "ram_gb": 16,
+      "ssd_gb": 512,
+      "battery_wh": 63,
+      "weight_kg": 1.6,
+      "group": "office"
+    },
+    "category_id": "office",
+    "category": {
+      "id": "office",
+      "name": "office",
+      "slug": "office"
+    },
+    "created_at": "2026-01-01T00:00:00Z"
   },
   {
-    id: "3",
-    name: "X-01 OVERLORD PRIME",
-    slug: "x-01-overlord-prime",
-    description: "Close-up of a high-end designer mecha toy figure with metallic cyan details and intricate mechanical parts in a dark display room",
-    price: 2450000,
-    stock: 15,
-    thumbnail_url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBDf4LaN4L6NaA6Dp756A_MbayflwUQrc_biAR8csZB4ZzSXkIwDd_-Fah1hxsSj5fk89a5e-aiDHDDAbxXImYx-3r7kyyUUhspr1Pph9ypYiCaaWnAos8w3F3KZfxqVOkzk9dCHgsUskTISmhIM_vuOqgADiv9HMpV8quSsLlkSYtaL0NzPO2_DydEM4vg0bW1HIugcsT8JeMsg62Ac-tAESkXGP6JwHpSkr0tcMRgnSY_stO-dEZ1TZXIXBylIIZK6ijujJdteW0",
-    category_id: "mecha",
-    created_at: new Date().toISOString()
+    "id": "M03",
+    "name": "Nova Creator 16",
+    "slug": "m03-nova-creator-16",
+    "price": 26900000,
+    "stock": 2,
+    "description": "Ryzen 7 · GeForce RTX 4060 · RAM 32 GB · SSD 1024 GB · Pin 76 Wh · 1.9 kg",
+    "thumbnail_url": "/laptop-design.svg",
+    "laptop": {
+      "sku": "M03",
+      "brand": "Nova",
+      "cpu": "Ryzen 7",
+      "gpu": "GeForce RTX 4060",
+      "cpu_score": 84,
+      "gpu_score": 76,
+      "ram_gb": 32,
+      "ssd_gb": 1024,
+      "battery_wh": 76,
+      "weight_kg": 1.9,
+      "group": "design"
+    },
+    "category_id": "design",
+    "category": {
+      "id": "design",
+      "name": "design",
+      "slug": "design"
+    },
+    "created_at": "2026-01-01T00:00:00Z"
   },
   {
-    id: "4",
-    name: "CYBER-GLOW HELMET V2",
-    slug: "cyber-glow-helmet-v2",
-    description: "Ultra detailed futuristic helmet prototype toy with glowing LED accents and matte black finish on a pedestal",
-    price: 1820000,
-    stock: 120,
-    thumbnail_url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDFHW57N003EWTuophcZBgd-Gyc0cNF0MZ685aF73aN_WMguOSeNPF2HtPPYW4_JHsckvyr2nSsh8nvHcA-FiIwCMVrn8n-tUfqk6KTmMhKpxhyipSOwkrjHRI1WDx54tWD320tUIm9YbFHEY4VxQaVz2wOFxrkKrBYGOq1AV7uzEwkENa8g4nDdUHa3G3K5ePfkroBvwxqljvmha9qpFA6VRtjbi8SQELYJV2ucoYiOXLLFX5W9eXXESuo-hRdptocaY4tagO0-Xw",
-    category_id: "accessories",
-    created_at: new Date().toISOString()
-  },
-  {
-    id: "5",
-    name: "VOID RUNNER S-04",
-    slug: "void-runner-s-04",
-    description: "Minimalist sci-fi robot figurine with smooth white porcelain texture and glowing blue core in an editorial photography style",
-    price: 1050000,
-    stock: 200,
-    thumbnail_url: "https://lh3.googleusercontent.com/aida-public/AB6AXuADLTTO2ztWprcz8-6UJ53sqEKrwlCLOqVWfYWTb5BpPYgQrY13VWsZdrE-CzSHU6f53_vyDx_i8j8AJux89Qjd3sh2qPZqWfxVJsfO8r8nzvT8SUzv5xUDwmxvXDEOHCfPVdvn1zHrCe4f7RmvKNuzeMurlZMH4fLR6mI8N_HIHCx2oaUFkitBXSjdNFKV6xH6SHvQa91Oa9vBq4gKf-TQfm6Jc3Jx0pRyxJzZ_T5ws0xDAiGg9FNYK_JjIJsdOv7UhZydAJqnH58",
-    category_id: "collectibles",
-    created_at: new Date().toISOString()
-  },
-
+    "id": "M04",
+    "name": "Nova Game 15",
+    "slug": "m04-nova-game-15",
+    "price": 23900000,
+    "stock": 1,
+    "description": "Core i7 · GeForce RTX 4070 · RAM 16 GB · SSD 1024 GB · Pin 70 Wh · 2.2 kg",
+    "thumbnail_url": "/laptop-gaming.svg",
+    "laptop": {
+      "sku": "M04",
+      "brand": "Nova",
+      "cpu": "Core i7",
+      "gpu": "GeForce RTX 4070",
+      "cpu_score": 82,
+      "gpu_score": 85,
+      "ram_gb": 16,
+      "ssd_gb": 1024,
+      "battery_wh": 70,
+      "weight_kg": 2.2,
+      "group": "gaming"
+    },
+    "category_id": "gaming",
+    "category": {
+      "id": "gaming",
+      "name": "gaming",
+      "slug": "gaming"
+    },
+    "created_at": "2026-01-01T00:00:00Z"
+  }
 ];
 
 export interface MockOrder {
@@ -71,7 +132,7 @@ export interface MockOrder {
 
 export const orders: MockOrder[] = [
   {
-    id: 'OT-9821',
+    id: 'OL-9821',
     user_id: 'user1',
     total_amount: 1250000,
     status: 'shipped',
@@ -79,7 +140,7 @@ export const orders: MockOrder[] = [
     shipping_address: { name: 'Vance Sterling' }
   },
   {
-    id: 'OT-9820',
+    id: 'OL-9820',
     user_id: 'user2',
     total_amount: 850000,
     status: 'pending',
@@ -87,7 +148,7 @@ export const orders: MockOrder[] = [
     shipping_address: { name: 'Elena Draken' }
   },
   {
-    id: 'OT-9819',
+    id: 'OL-9819',
     user_id: 'user3',
     total_amount: 4120000,
     status: 'shipped',
@@ -95,7 +156,7 @@ export const orders: MockOrder[] = [
     shipping_address: { name: 'Marcus Thorne' }
   },
   {
-    id: 'OT-9818',
+    id: 'OL-9818',
     user_id: 'user4',
     total_amount: 2100000,
     status: 'cancelled',
@@ -104,16 +165,6 @@ export const orders: MockOrder[] = [
   }
 ];
 
-export const categories = [
-  { id: 'gundam-1-48', name: 'Gundam', slug: 'gundam' },
-  { id: 'one-piece-figure', name: 'One Piece', slug: 'one-piece' },
-  { id: 'lego-super-car', name: 'Lego', slug: 'lego' },
-  { id: 'rc-car', name: 'RC Car', slug: 'rc-car' }
-];
-
-export const testimonials = [
-  { id: '1', name: 'Collector A', author: 'Collector A', rating: 5, content: 'Excellent quality and details. The packaging itself is a work of art.', avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuCzarMmGB9mwGYBbp-IpfhqoLSt7Y24zGLT1A2eL62M-XL7-2fXIo8_ITXDykEJsRHmoM65JvKzQaei4fX8DQuC3nG6ypMi0WDnadZTWQkyb4A_mOMQTBsJiiTEjYso5YG-ZU5xMgCpO0CEKOyaZQdKd3um82hHq7tqSwAcAQC3lMar9vuHTHj85LFi-oyrBMpwWMZcbqhL2Y5XE3TaM4GQ5fOTxuIoIFnupE6Z-sBmNEfB8ZnuIpiY_nAd4dqJZfWGLpq3UEac6GQ" },
-  { id: '2', name: 'Collector B', author: 'Collector B', rating: 5, content: 'A truly breathtaking replica. Customer service was also very responsive.', avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuCzarMmGB9mwGYBbp-IpfhqoLSt7Y24zGLT1A2eL62M-XL7-2fXIo8_ITXDykEJsRHmoM65JvKzQaei4fX8DQuC3nG6ypMi0WDnadZTWQkyb4A_mOMQTBsJiiTEjYso5YG-ZU5xMgCpO0CEKOyaZQdKd3um82hHq7tqSwAcAQC3lMar9vuHTHj85LFi-oyrBMpwWMZcbqhL2Y5XE3TaM4GQ5fOTxuIoIFnupE6Z-sBmNEfB8ZnuIpiY_nAd4dqJZfWGLpq3UEac6GQ" }
-];
-
+export const categories = products.map((product) => product.category!);
+export const testimonials = [];
 export const flashDeals = products.slice(0, 2);

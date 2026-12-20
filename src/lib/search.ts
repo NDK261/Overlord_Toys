@@ -11,97 +11,16 @@ export type SearchableProduct = Pick<
 };
 
 const SYNONYM_GROUPS = [
-  ["laptop","may tinh xach tay","notebook"],["gaming","choi game"],["do hoa","creator","design"],["hoc tap","study"],["van phong","office"],
-  [
-    "toy",
-    "toys",
-    "do choi",
-    "collectible",
-    "collectibles",
-    "hang suu tam",
-    "artifact",
-    "artifacts",
-  ],
-  [
-    "figure",
-    "figurine",
-    "action figure",
-    "model",
-    "models",
-    "mo hinh",
-    "tuong",
-    "nhan vat",
-    "statue",
-  ],
-  [
-    "gundam",
-    "gunpla",
-    "mecha",
-    "sci fi",
-    "sci-fi",
-    "cyber",
-    "robot",
-    "nguoi may",
-    "mo hinh lap rap",
-    "lap rap",
-  ],
-  [
-    "lego",
-    "brick",
-    "bricks",
-    "building set",
-    "xep hinh",
-    "bo lap rap",
-  ],
-  ["one piece", "anime", "manga", "hai tac", "luffy", "zoro", "nami"],
-  [
-    "rc car",
-    "remote control car",
-    "radio control car",
-    "car",
-    "cars",
-    "xe",
-    "xe dieu khien",
-    "xe mo hinh",
-    "sieu xe",
-  ],
-  [
-    "drone",
-    "drones",
-    "flycam",
-    "aircraft",
-    "may bay",
-    "may bay dieu khien",
-    "do choi bay",
-  ],
-  [
-    "helmet",
-    "helmets",
-    "accessory",
-    "accessories",
-    "phu kien",
-    "mu",
-    "mu bao hiem",
-  ],
-  ["lamp", "lamps", "light", "lights", "den", "den ngu", "den 3d"],
-  [
-    "wall art",
-    "wall arts",
-    "poster",
-    "tranh",
-    "tranh treo tuong",
-    "decor",
-    "decoration",
-    "trang tri",
-  ],
-  [
-    "pre order",
-    "pre-order",
-    "dat truoc",
-    "limited",
-    "limited edition",
-    "phien ban gioi han",
-  ],
+  ["laptop", "may tinh xach tay", "notebook"],
+  ["gaming", "choi game", "game"],
+  ["do hoa", "creator", "design"],
+  ["hoc tap", "study", "sinh vien"],
+  ["van phong", "office", "cong viec"],
+  ["ram", "bo nho trong"],
+  ["cpu", "vi xu ly", "bo xu ly"],
+  ["gpu", "card do hoa", "card man hinh"],
+  ["ssd", "o cung"],
+  ["pin", "battery"],
 ].map((group) => group.map(normalizeSearchText));
 
 export function normalizeSearchText(value: string) {
@@ -119,7 +38,7 @@ export function normalizeSearchText(value: string) {
 function getSearchTokens(value: string) {
   return normalizeSearchText(value)
     .split(" ")
-    .filter((token) => token.length >= 3 || token === "rc" || token === "xe");
+    .filter((token) => token.length >= 3 || /^[im][3579]$/.test(token));
 }
 
 export function getExpandedSearchTerms(search: string) {
@@ -130,7 +49,7 @@ export function getExpandedSearchTerms(search: string) {
 
   for (const group of SYNONYM_GROUPS) {
     const matched = group.some(
-      (term) => terms.has(term) || normalized.includes(term)
+      (term) => terms.has(term) || (" " + normalized + " ").includes(" " + term + " ")
     );
 
     if (matched) {
@@ -146,6 +65,7 @@ export function getExpandedSearchTerms(search: string) {
 export function buildProductSearchText(product: SearchableProduct) {
   return normalizeSearchText(
     [
+      "laptop",
       product.name,
       product.slug,
       product.description,
@@ -158,7 +78,9 @@ export function buildProductSearchText(product: SearchableProduct) {
 }
 
 export function productMatchesSearch(product: SearchableProduct, search: string) {
-  const terms = getExpandedSearchTerms(search);
+  const query = normalizeSearchText(search);
+  const specific = query.replace(/\b(laptop|notebook|may tinh xach tay)\b/g, " ").trim();
+  const terms = getExpandedSearchTerms(specific || query);
   if (!terms.length) return true;
 
   const haystack = buildProductSearchText(product);

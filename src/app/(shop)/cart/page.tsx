@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/hooks/useCart";
-import { products } from "@/lib/mock-data";
 import { vouchers } from "@/lib/vouchers";
 import { useAccountSettings } from "@/hooks/useAccountSettings";
 import { Price } from "@/components/settings/Price";
@@ -48,9 +47,6 @@ const CART_COPY = {
     checkout: "Initiate Checkout",
     checkoutOffline: "Checkout Offline",
     secure: "Encrypted Delivery Protocols Active",
-    recentlyViewed: "Recently Viewed",
-    viewAll: "View All Laptops",
-    artifact: "Laptop",
   },
   vi: {
     home: "Trang chủ",
@@ -90,9 +86,6 @@ const CART_COPY = {
     checkout: "Thanh toán",
     checkoutOffline: "Chưa thể thanh toán",
     secure: "Thông tin giao hàng được bảo vệ",
-    recentlyViewed: "Sản phẩm đã xem gần đây",
-    viewAll: "Xem tất cả",
-    artifact: "Sản phẩm",
   },
 };
 
@@ -430,27 +423,6 @@ export default function CartPage() {
         </div>
       </div>
 
-      {settings.notifications.productRecommendations && (
-        <section className="mt-24 pt-12 border-t border-white/5">
-          <div className="flex items-end justify-between mb-8">
-            <h2 className="text-3xl font-headline font-bold text-on-surface tracking-tighter uppercase">{copy.recentlyViewed}</h2>
-            <Link href="/shop" className="text-[#6FF7E8] hover:text-[#EAFAF8] font-label font-bold text-[10px] uppercase tracking-[0.2em] transition-all">{copy.viewAll}</Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {products.slice(0, 4).map(p => (
-              <Link href={`/product/${p.slug}`} key={p.id} className="glass-card p-4 group cursor-pointer hover:shadow-[0_0_20px_rgba(111,247,232,0.15)] transition-all block group">
-                <div className="h-56 rounded-xl overflow-hidden bg-surface-container-low mb-4 relative">
-                  <Image src={p.thumbnail_url} alt={p.name} width={400} height={400} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                </div>
-                <span className="text-[9px] font-label font-bold text-[#6FF7E8] uppercase tracking-[0.3em] font-mono">{copy.artifact} #{String(p.id).substring(0,4)}</span>
-                <h3 className="font-headline font-bold text-on-surface group-hover:text-[#6FF7E8] transition-colors mt-1 line-clamp-1 text-sm">{p.name}</h3>
-                <Price amount={p.price} className="text-sm font-headline font-bold text-[#6FF7E8] mt-2" />
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }

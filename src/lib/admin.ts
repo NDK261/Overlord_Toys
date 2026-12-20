@@ -34,6 +34,7 @@ export async function getDashboardStats() {
   const { count: totalProducts } = await supabase
     .from("products")
     .select("*", { count: "exact", head: true })
+    .not("laptop", "is", null)
     .gt("stock", 0);
 
   // 4. Pending Orders
@@ -142,6 +143,7 @@ export async function getTopSellingProducts(limit = 5) {
   const { data: products } = await supabase
     .from("products")
     .select("id, name, thumbnail_url, stock")
+    .not("laptop", "is", null)
     .in("id", topProductIds);
     
   if (!products) return [];

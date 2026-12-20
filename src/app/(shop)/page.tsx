@@ -188,7 +188,7 @@ export default async function HomePage() {
                     <LocalizedText
                       as="p"
                       className="text-sm text-white/60 font-medium drop-shadow-md"
-                      en="Explore the collection"
+                      en="Browse all laptops"
                       vi="Xem cấu hình"
                     />
                   </div>

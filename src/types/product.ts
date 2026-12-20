@@ -22,7 +22,7 @@ export interface Product {
 
 export interface Category {
   id: string; // uuid
-  name: string; // tên danh mục (vd: "Xe đồ chơi", "Búp bê")
+  name: string; // tên danh mục (vd: "Laptop văn phòng", "Laptop gaming")
   slug: string; // slug danh mục
 }
 

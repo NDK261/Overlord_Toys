@@ -186,7 +186,7 @@ export default function Workspace({ data: d, role, demo, admin, audit }: any) {
                   #{o.order_id.slice(0, 8)} • {o.shop}
                 </b>
                 <strong>{names[o.state]}</strong>
-                <Price amount={o.subtotal} />
+                <Price amount={o.net_amount ?? o.subtotal} />
               </div>
               {o.items.map((p: any) => (
                 <p key={p.name}>
@@ -203,7 +203,7 @@ export default function Workspace({ data: d, role, demo, admin, audit }: any) {
                   {o.buyer && (
                     <>
                       {" "}
-                      · Tổng khi đặt <Price amount={o.total} />
+                      · Tổng khi đặt <Price amount={o.total} /> · Còn hiệu lực <Price amount={o.due ?? o.total} />
                     </>
                   )}
                 </span>

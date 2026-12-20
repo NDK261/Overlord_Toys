@@ -13,22 +13,16 @@ const HEADER_COPY = {
   en: {
     shopAll: "Shop All",
     categories: "Categories",
-    gundamScale148: "Scale 1/48",
-    gundamScale1144: "Scale 1/144",
-    allRcCar: "All RC Cars",
     about: "About Us",
     trackOrder: "Track Order",
-    searchToys: "CPU, GPU, laptop…",
+    searchLaptops: "CPU, GPU, laptop…",
   },
   vi: {
     shopAll: "T\u1ea5t c\u1ea3 s\u1ea3n ph\u1ea9m",
     categories: "Danh m\u1ee5c",
-    gundamScale148: "K\u00edch th\u01b0\u1edbc 1/48",
-    gundamScale1144: "K\u00edch th\u01b0\u1edbc 1/144",
-    allRcCar: "T\u1ea5t c\u1ea3 RC Car",
     about: "Gi\u1edbi thi\u1ec7u",
     trackOrder: "Theo d\u00f5i \u0111\u01a1n h\u00e0ng",
-    searchToys: "Tìm laptop…",
+    searchLaptops: "Tìm laptop…",
   },
 };
 
@@ -65,7 +59,7 @@ export default function Header() {
         >
           <div className="relative w-10 h-10 overflow-hidden rounded-md border border-[#6FF7E8]/30 shadow-[0_0_10px_rgba(111,247,232,0.2)]">
             <Image
-              src="/logo_web_cropped.png"
+              src="/overlord-laptop.svg"
               alt="Overlord Laptop Logo"
               fill
               className="object-cover"
@@ -97,7 +91,7 @@ export default function Header() {
             <div className="relative hidden lg:block">
               <input
                 className="bg-[#0a1f26]/50 border border-[#6FF7E8]/20 rounded-xl pl-10 pr-4 py-2 w-44 text-sm transition-all text-[#EAFAF8] placeholder:text-[#EAFAF8]/30"
-                placeholder={copy.searchToys}
+                placeholder={copy.searchLaptops}
                 type="text"
                 disabled
               />
@@ -110,8 +104,8 @@ export default function Header() {
           <ProductSearchForm
             className="relative hidden lg:block"
             inputClassName="bg-[#0a1f26]/50 border border-[#6FF7E8]/20 focus:ring-1 focus:ring-[#6FF7E8] focus:border-[#6FF7E8] rounded-xl pl-10 pr-10 py-2 w-44 text-sm transition-all text-[#EAFAF8] placeholder:text-[#EAFAF8]/30 outline-none"
-            placeholderEn={HEADER_COPY.en.searchToys}
-            placeholderVi={HEADER_COPY.vi.searchToys}
+            placeholderEn={HEADER_COPY.en.searchLaptops}
+            placeholderVi={HEADER_COPY.vi.searchLaptops}
           />
         </Suspense>
         <div className="flex items-center gap-4">

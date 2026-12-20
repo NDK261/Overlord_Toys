@@ -151,7 +151,8 @@ export async function getCategories() {
   const supabase = createPublicServerSupabaseClient();
   const { data, error } = await supabase
     .from("categories")
-    .select("id, name");
+    .select("id, name")
+    .in("slug", ["study", "office", "design", "gaming"]);
     
   if (error) return [];
   return data;

@@ -1,9 +1,12 @@
 {
-  "name": "web-ecommerce-toys",
+  "name": "overlord-laptop",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "demo": "node docs/demo.mjs",
+    "demo:build": "node docs/demo.mjs --build",
+    "demo:start": "node docs/demo.mjs --start",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

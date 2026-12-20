@@ -14,7 +14,7 @@ export interface OrderEmailData {
   shippingAddress: string;
 }
 
-const DEFAULT_FROM_EMAIL = "Overlord Toys <no-reply@overlordtoys.com>";
+
 
 function getTransporter() {
   const host = process.env.SMTP_HOST;
@@ -56,12 +56,12 @@ export async function sendOrderConfirmationEmail(
   data: OrderEmailData
 ): Promise<void> {
   const transporter = getTransporter();
-  const from = process.env.SMTP_FROM_EMAIL || DEFAULT_FROM_EMAIL;
+  const from = process.env.SMTP_FROM_EMAIL || { name: "Overlord Laptop", address: process.env.SMTP_USER! };
 
   await transporter.sendMail({
     from,
     to: data.to,
-    subject: `Overlord Toys - Order confirmed #${data.orderId.slice(-8).toUpperCase()}`,
+    subject: `Overlord Laptop - Order confirmed #${data.orderId.slice(-8).toUpperCase()}`,
     text: generateOrderText(data),
     html: generateOrderHTML(data),
   });
@@ -85,7 +85,7 @@ function generateOrderText(data: OrderEmailData): string {
     `Total: ${formatVnd(data.totalPrice)}`,
     `Shipping address: ${data.shippingAddress}`,
     "",
-    "Thank you for shopping at Overlord Toys.",
+    "Thank you for shopping at Overlord Laptop.",
   ].join("\n");
 }
 
@@ -104,7 +104,7 @@ function generateOrderHTML(data: OrderEmailData): string {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #0f172a;">
       <div style="background: #06151a; color: #EAFAF8; padding: 28px; border-radius: 12px 12px 0 0;">
-        <p style="margin: 0 0 8px; color: #6FF7E8; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;">Overlord Toys</p>
+        <p style="margin: 0 0 8px; color: #6FF7E8; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;">Overlord Laptop</p>
         <h1 style="margin: 0; font-size: 26px;">Order confirmed</h1>
       </div>
 
@@ -128,7 +128,7 @@ function generateOrderHTML(data: OrderEmailData): string {
           <p style="margin: 0;"><strong>Shipping address:</strong> ${escapeHtml(data.shippingAddress)}</p>
         </div>
 
-        <p style="margin-bottom: 0;">Thank you for shopping at Overlord Toys.</p>
+        <p style="margin-bottom: 0;">Thank you for shopping at Overlord Laptop.</p>
       </div>
     </div>
   `;

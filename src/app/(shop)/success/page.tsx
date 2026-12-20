@@ -92,23 +92,10 @@ function SuccessContent() {
 
         if (orderError) throw orderError;
 
-        // Fallback mạnh mẽ cho môi trường localhost (Webhook bị kẹt hoặc RLS chặn webhook):
-        if (orderData.status === "pending") {
-          // Gọi Server Action để lấy Admin Key vượt qua RLS
-          const { forceUpdateOrderToPaid } = await import("./actions");
-          const result = await forceUpdateOrderToPaid(orderId);
-            
-          if (result.success) {
-            orderData.status = "paid";
-          } else {
-            console.error("Cannot update order status via Server Action:", result.error);
-          }
-        }
-
         setOrder(orderData);
-
-        // Clear cart now that order is confirmed
-        clearCart();
+        if (orderData.status === "paid" || orderData.status === "processing" || orderData.status === "delivered") {
+          clearCart();
+        }
 
         // 2. Lấy danh sách sản phẩm trong đơn
         const { data: itemsData, error: itemsError } = await supabase
@@ -153,7 +140,7 @@ function SuccessContent() {
               <span className="material-symbols-outlined text-4xl text-[#6FF7E8]">check_circle</span>
             </div>
           </div>
-          <h1 className="font-headline text-3xl font-black text-[#EAFAF8] uppercase tracking-tighter mb-2 lg:text-4xl">{copy.confirmed}</h1>
+          <h1 className="font-headline text-3xl font-black text-[#EAFAF8] uppercase tracking-tighter mb-2 lg:text-4xl">{order.status === "pending" ? (settings.shopping.language === "vi" ? "Chờ xác nhận thanh toán" : "Awaiting payment confirmation") : order.status === "cancelled" ? (settings.shopping.language === "vi" ? "Đơn đã hủy" : "Order cancelled") : copy.confirmed}</h1>
           <p className="text-on-surface-variant font-label text-xs uppercase tracking-[0.2em] opacity-70">{copy.trackingCode} <span className="text-[#6FF7E8] font-mono">#{order.id.slice(-8).toUpperCase()}</span></p>
         </div>
 
@@ -193,7 +180,7 @@ function SuccessContent() {
                 <p className="text-on-surface-variant text-[10px] uppercase font-bold tracking-widest mb-1 opacity-50">{copy.status}</p>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="w-2 h-2 rounded-full bg-[#6FF7E8] animate-pulse shadow-[0_0_10px_#6FF7E8]"></span>
-                  <span className="text-[#6FF7E8] font-black uppercase tracking-tighter text-xs">{copy.confirmedStatus}</span>
+                  <span className="text-[#6FF7E8] font-black uppercase tracking-tighter text-xs">{order.payment_state || order.status}</span>
                 </div>
               </div>
             </div>
@@ -214,7 +201,7 @@ function SuccessContent() {
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-white text-base md:text-lg font-bold truncate mb-1">{item.products?.name}</h4>
+                  <h4 className="text-white text-base md:text-lg font-bold truncate mb-1">{item.model_name || item.products?.name}</h4>
                   <p className="text-on-surface-variant text-sm opacity-80 font-medium">
                     {item.quantity} x <Price amount={item.price} />
                   </p>

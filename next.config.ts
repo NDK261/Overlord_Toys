@@ -39,14 +39,6 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "bandai-hobby.net",
-      },
-      {
-        protocol: "https",
-        hostname: "p-bandai.com",
-      },
-      {
-        protocol: "https",
         hostname: "blogger.googleusercontent.com",
       },
       {

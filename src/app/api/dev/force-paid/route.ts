@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { createAdminClient } from "@/lib/supabase/admin";
 import { createPublicServerSupabaseClient } from "@/lib/supabase/server";
 
 /**
@@ -33,14 +32,10 @@ export async function POST() {
     return NextResponse.json({ error: "Forbidden: admin role required" }, { status: 403 });
   }
 
-  const adminClient = createAdminClient();
-  const { data, error } = await adminClient
-    .from("orders")
-    .update({ status: "paid" })
-    .eq("status", "pending")
-    .select();
-
-  return NextResponse.json({ updated: data?.length ?? 0, error, data });
+  return NextResponse.json(
+    { error: "Use an individual sandbox order in the marketplace workspace." },
+    { status: 403 }
+  );
 }
 
 export async function GET() {

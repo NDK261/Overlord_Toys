@@ -22,7 +22,7 @@ const SHOP_COPY = {
     tryAnother: "Try another product name",
     adjustFilters: "Adjust your scan protocols",
     inStock: "In Stock",
-    collectorsChoice: "Collector's Choice",
+    featuredLaptop: "Featured laptop",
     sold: "Sold",
   },
   vi: {
@@ -41,7 +41,7 @@ const SHOP_COPY = {
     tryAnother: "H\u00e3y th\u1eed t\u00ean s\u1ea3n ph\u1ea9m kh\u00e1c",
     adjustFilters: "\u0110i\u1ec1u ch\u1ec9nh b\u1ed9 l\u1ecdc c\u1ee7a b\u1ea1n",
     inStock: "C\u00f2n h\u00e0ng",
-    collectorsChoice: "Nh\u00e0 s\u01b0u t\u1ea7m ch\u1ecdn",
+    featuredLaptop: "Laptop nổi bật",
     sold: "\u0110\u00e3 b\u00e1n",
   },
 };
@@ -122,7 +122,7 @@ export function ShopEmptyState({ hasSearch }: { hasSearch: boolean }) {
   );
 }
 
-export function ShopBadge({ kind }: { kind: "inStock" | "collectorsChoice" }) {
+export function ShopBadge({ kind }: { kind: "inStock" | "featuredLaptop" }) {
   const { settings } = useAccountSettings();
   const copy = SHOP_COPY[settings.shopping.language];
 

@@ -34,14 +34,14 @@ type ProductSuggestion = {
 
 const SEARCH_LABELS = {
   en: {
-    placeholder: "Search toys...",
+    placeholder: "Search laptops…",
     suggestions: "Product suggestions",
     viewAll: "View all results",
     noMatches: "No direct product matches",
     loading: "Scanning products...",
   },
   vi: {
-    placeholder: "T\u00ecm \u0111\u1ed3 ch\u01a1i...",
+    placeholder: "Tìm laptop…",
     suggestions: "G\u1ee3i \u00fd s\u1ea3n ph\u1ea9m",
     viewAll: "Xem t\u1ea5t c\u1ea3 k\u1ebft qu\u1ea3",
     noMatches: "Ch\u01b0a c\u00f3 g\u1ee3i \u00fd ph\u00f9 h\u1ee3p",

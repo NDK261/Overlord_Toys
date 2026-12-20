@@ -39,10 +39,10 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  // Lấy session hiện tại
+  // Confirm the session with Supabase Auth before granting access.
   const {
-    data: { session },
-  } = await supabase.auth.getSession();
+    data: { user },
+  } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
   const isAccountRoute = pathname.startsWith("/account");
@@ -51,7 +51,7 @@ export async function middleware(request: NextRequest) {
   // Bảo vệ route /admin/*
   if (pathname.startsWith("/admin")) {
     // Chưa đăng nhập → redirect về trang login
-    if (!session) {
+    if (!user) {
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("callbackUrl", pathname);
       return NextResponse.redirect(loginUrl);
@@ -61,7 +61,7 @@ export async function middleware(request: NextRequest) {
     const { data: profile } = await supabase
       .from("profiles")
       .select("role")
-      .eq("id", session.user.id)
+      .eq("id", user.id)
       .single();
 
     if (profile?.role !== "admin") {
@@ -70,14 +70,14 @@ export async function middleware(request: NextRequest) {
   }
 
   // Protect customer account routes before the client app renders.
-  if ((isAccountRoute || isProfileRoute) && !session) {
+  if ((isAccountRoute || isProfileRoute) && !user) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(loginUrl);
   }
 
   // Redirect signed-in users away from auth pages.
-  if (session && (pathname === "/login" || pathname === "/register")) {
+  if (user && (pathname === "/login" || pathname === "/register")) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 

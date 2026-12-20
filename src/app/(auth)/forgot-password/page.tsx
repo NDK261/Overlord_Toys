@@ -228,7 +228,7 @@ export default function ForgotPasswordPage() {
 
       <div className="auth-root">
         <img
-          src="https://p-bandai.com/files/seller-products/FSP0002911001/iI1Am84HlErgzlZ0BU33.webp"
+          src="/laptop-study.svg"
           alt="" aria-hidden
           className="auth-bg-img"
         />
@@ -378,13 +378,13 @@ export default function ForgotPasswordPage() {
           textAlign: "right", display: "flex", flexDirection: "column", gap: 10
         }}>
           <p style={{ fontFamily: "Inter, sans-serif", fontSize: 11, letterSpacing: "0.25em", color: "rgba(111,247,232,0.45)" }}>
-            ARTIFACT_ID: G-778-EP
+            OVERLORD LAPTOP
           </p>
           <h2 style={{ fontFamily: "Plus Jakarta Sans, sans-serif", fontSize: 24, fontWeight: 800, color: "#ffffff" }}>
-            The Eternal Protocol
+            Account recovery
           </h2>
           <p style={{ fontFamily: "Inter, sans-serif", fontSize: 13, color: "rgba(212,229,236,0.5)", lineHeight: 1.6 }}>
-            Recovery protocols initiated. Check your secured transmission channel to restore access to your vault.
+            Enter your email to request a link to reset your password.
           </p>
         </div>
 

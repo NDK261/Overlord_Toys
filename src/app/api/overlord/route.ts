@@ -1,5 +1,6 @@
 import { identity, local, rpc, problem } from "@/lib/overlord";
 import { NextResponse } from "next/server";
+import { paymentEnabled } from "@/lib/market-payment";
 export async function POST(req: Request) {
   try {
     const origin = req.headers.get("origin");
@@ -24,10 +25,11 @@ export async function POST(req: Request) {
       });
       return r;
     }
-    if (action === "pay" && !local) throw Error("FORBIDDEN");
+    if (action === "pay" && !paymentEnabled("sandbox")) throw Error("FORBIDDEN");
     if (
       ![
         "dashboard",
+        "detail",
         "cancel",
         "pay",
         "advance",

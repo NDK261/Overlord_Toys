@@ -13,13 +13,18 @@ export const demoId = (id: string) =>
 const globals = globalThis as typeof globalThis & { olDB?: Promise<PGlite> };
 export async function embedded(folder?: string) {
   const db = new PGlite(folder);
-  if (
+  const fresh =
     !(await db.query("select to_regclass('public.ol_parts') as t")).rows.some(
       (r: any) => r.t,
-    )
-  ) {
-    for (const f of ["local_fixture", "overlord_market", "laptop_seed"])
-      await db.exec(readFileSync("supabase/" + f + ".sql", "utf8"));
+    );
+  if (fresh) {
+    await db.exec(readFileSync("supabase/local_fixture.sql", "utf8"));
+  }
+  await db.exec("create table if not exists profiles(id uuid primary key, role text not null default 'user')");
+  await db.exec(readFileSync("supabase/overlord_market.sql", "utf8"));
+  await db.query("insert into profiles(id,role) values($1,'admin') on conflict(id) do nothing", [demoId("99")]);
+  if (fresh) {
+    await db.exec(readFileSync("supabase/laptop_seed.sql", "utf8"));
     for (let i = 1; i <= 3; i++)
       await db.query("update ol_vendors set owner_id=$1 where id=$2", [
         demoId("1" + i),

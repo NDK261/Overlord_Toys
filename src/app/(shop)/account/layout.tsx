@@ -32,7 +32,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
   const { settings } = useAccountSettings();
   const copy = ACCOUNT_LAYOUT_COPY[settings.shopping.language];
 
-  const displayName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || "Collector";
+  const displayName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || "Customer";
   const avatarUrl = user?.user_metadata?.avatar_url || `https://ui-avatars.com/api/?name=${displayName}&background=6FF7E8&color=003732`;
 
   return (
@@ -43,7 +43,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
           <div className="flex items-center gap-4">
             <div className={`w-12 h-12 rounded-full overflow-hidden border-2 border-primary-container/30 p-0.5 ${loading ? 'animate-pulse bg-white/5' : ''}`}>
               {!loading && (
-                <img alt="Collector Profile Avatar" className="w-full h-full object-cover rounded-full" src={avatarUrl}/>
+                <img alt="Account avatar" className="w-full h-full object-cover rounded-full" src={avatarUrl}/>
               )}
             </div>
             <div>

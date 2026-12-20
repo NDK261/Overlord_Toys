@@ -72,7 +72,7 @@ const SETTINGS_COPY: Record<
       },
       productRecommendations: {
         label: "Product recommendations",
-        desc: "Shop surfaces such as related items and recently viewed suggestions will stay visible.",
+        desc: "Show related laptops on product pages.",
       },
     },
     shoppingTitle: "Shopping Preferences",
@@ -133,7 +133,7 @@ const SETTINGS_COPY: Record<
       },
       productRecommendations: {
         label: "G\u1ee3i \u00fd s\u1ea3n ph\u1ea9m",
-        desc: "Khi b\u1eadt, shop s\u1ebd gi\u1eef c\u00e1c khu v\u1ef1c s\u1ea3n ph\u1ea9m li\u00ean quan v\u00e0 \u0111\u00e3 xem g\u1ea7n \u0111\u00e2y.",
+        desc: "Hiển thị laptop tương tự trên trang chi tiết sản phẩm.",
       },
     },
     shoppingTitle: "T\u00f9y ch\u1ecdn mua h\u00e0ng",

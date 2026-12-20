@@ -16,7 +16,7 @@ export interface OrderEmailData {
   shippingAddress: string;
 }
 
-const DEFAULT_FROM_EMAIL = "Overlord Toys <onboarding@resend.dev>";
+const DEFAULT_FROM_EMAIL = "Overlord Laptop <onboarding@resend.dev>";
 
 function getResendClient() {
   const apiKey = process.env.RESEND_API_KEY;
@@ -52,7 +52,7 @@ export async function sendOrderConfirmationEmail(
   const { error } = await resend.emails.send({
     from,
     to: data.to,
-    subject: `Overlord Toys - Order confirmed #${data.orderId.slice(-8).toUpperCase()}`,
+    subject: `Overlord Laptop - Order confirmed #${data.orderId.slice(-8).toUpperCase()}`,
     html: generateOrderHTML(data),
     text: generateOrderText(data),
   });
@@ -80,7 +80,7 @@ function generateOrderText(data: OrderEmailData): string {
     `Total: ${formatVnd(data.totalPrice)}`,
     `Shipping address: ${data.shippingAddress}`,
     "",
-    "Thank you for shopping at Overlord Toys.",
+    "Thank you for shopping at Overlord Laptop.",
   ].join("\n");
 }
 
@@ -99,7 +99,7 @@ function generateOrderHTML(data: OrderEmailData): string {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #0f172a;">
       <div style="background: #06151a; color: #EAFAF8; padding: 28px; border-radius: 12px 12px 0 0;">
-        <p style="margin: 0 0 8px; color: #6FF7E8; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;">Overlord Toys</p>
+        <p style="margin: 0 0 8px; color: #6FF7E8; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;">Overlord Laptop</p>
         <h1 style="margin: 0; font-size: 26px;">Order confirmed</h1>
       </div>
 
@@ -123,7 +123,7 @@ function generateOrderHTML(data: OrderEmailData): string {
           <p style="margin: 0;"><strong>Shipping address:</strong> ${escapeHtml(data.shippingAddress)}</p>
         </div>
 
-        <p style="margin-bottom: 0;">Thank you for shopping at Overlord Toys.</p>
+        <p style="margin-bottom: 0;">Thank you for shopping at Overlord Laptop.</p>
       </div>
     </div>
   `;

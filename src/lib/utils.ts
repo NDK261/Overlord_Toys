@@ -17,7 +17,7 @@ export function formatPrice(amount: number): string {
 
 /**
  * Tạo slug từ chuỗi tiếng Việt
- * @example toSlug("Xe đồ chơi cho bé") → "xe-do-choi-cho-be"
+ * @example toSlug("Laptop văn phòng") → "laptop-van-phong"
  */
 export function toSlug(str: string): string {
   return str

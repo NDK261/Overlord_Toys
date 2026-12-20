@@ -12,6 +12,7 @@ export default async function EditProductPage({
   const { data: product } = await supabase
     .from("products")
     .select("*, product_images(*)")
+    .not("laptop", "is", null)
     .eq("id", id)
     .single();
 

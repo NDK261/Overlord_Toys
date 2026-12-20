@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -8,6 +8,7 @@ import { useCart } from "@/hooks/useCart";
 import { useUser } from "@/hooks/useUser";
 import { useAccountSettings } from "@/hooks/useAccountSettings";
 import { Price } from "@/components/settings/Price";
+import { publicPaymentMode } from "@/lib/market-payment";
 
 const CHECKOUT_COPY = {
   en: {
@@ -101,7 +102,7 @@ export default function CheckoutPage() {
   const { settings, loading: settingsLoading } = useAccountSettings();
   const copy = CHECKOUT_COPY[settings.shopping.language];
   const router = useRouter();
-  const [requestKey,setKey]=useState("");
+  const request = useRef<{ fingerprint: string; key: string } | null>(null);
   const [loading, setLoading] = useState(false);
   const [paymentTouched, setPaymentTouched] = useState(false);
 
@@ -116,7 +117,7 @@ export default function CheckoutPage() {
     phone: "",
     email: "",
     address: "",
-    paymentMethod: "payos"
+    paymentMethod: publicPaymentMode === "cod" ? "cod" : "payos"
   });
 
   useEffect(() => {
@@ -124,7 +125,7 @@ export default function CheckoutPage() {
 
     setFormData((prev) => ({
       ...prev,
-      paymentMethod: settings.shopping.defaultPaymentMethod,
+      paymentMethod: publicPaymentMode === "cod" ? "cod" : settings.shopping.defaultPaymentMethod,
     }));
   }, [paymentTouched, settings.shopping.defaultPaymentMethod, settingsLoading]);
 
@@ -164,21 +165,19 @@ export default function CheckoutPage() {
     }
 
     try {
-      const key=requestKey||crypto.randomUUID();setKey(key);const response = await fetch("/api/checkout", {
+      const payload = {
+        items,
+        customerInfo: { ...formData, phone: trimmedPhone },
+        paymentMethod: formData.paymentMethod === "cod" ? "cod" : publicPaymentMode,
+        vouchers: appliedVouchers,
+        notificationSettings: settings.notifications,
+      };
+      const fingerprint = JSON.stringify(payload);
+      if (request.current?.fingerprint !== fingerprint) request.current = { fingerprint, key: crypto.randomUUID() };
+      const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          items: items,key,
-          customerInfo: {
-            name: formData.name,
-            phone: formData.phone,
-            email: formData.email,
-            address: formData.address,
-          },
-          paymentMethod: !process.env.NEXT_PUBLIC_SUPABASE_URL && formData.paymentMethod==="payos"?"sandbox":formData.paymentMethod,
-          vouchers: appliedVouchers,
-          notificationSettings: settings.notifications,
-        }),
+        body: JSON.stringify({ ...payload, key: request.current.key }),
       });
 
       const contentType = response.headers.get("content-type");
@@ -199,7 +198,7 @@ export default function CheckoutPage() {
         throw new Error(copy.systemError);
       }
     } catch (error: any) {
-      if(error.message.includes("Giá")||error.message.includes("kho"))setKey("");alert(error.message);
+      alert(error.message);
       setLoading(false);
     }
   };
@@ -270,7 +269,7 @@ export default function CheckoutPage() {
               <h2 className="font-headline text-xl font-bold tracking-tight text-[#EAFAF8] uppercase">{copy.paymentTitle}</h2>
             </div>
             <div className="space-y-4">
-              <label 
+              {publicPaymentMode !== "cod" && <label
                 onClick={() => {
                   setPaymentTouched(true);
                   setFormData(p => ({...p, paymentMethod: "payos"}));
@@ -280,12 +279,12 @@ export default function CheckoutPage() {
                 <div className="flex-1 flex items-center gap-4">
                   <span className={`material-symbols-outlined text-3xl ${formData.paymentMethod === "payos" ? "text-[#6FF7E8]" : "text-white/40"}`}>payments</span>
                   <div>
-                    <p className={`font-headline font-bold text-sm ${formData.paymentMethod === "payos" ? "text-[#6FF7E8]" : "text-[#EAFAF8]"}`}>{process.env.NEXT_PUBLIC_SUPABASE_URL?copy.payosTitle:"Sandbox · thanh toán mô phỏng"}</p>
-                    <p className="text-[10px] text-on-surface-variant/60 uppercase tracking-widest font-black">{process.env.NEXT_PUBLIC_SUPABASE_URL?copy.payosDesc:"Không phát sinh giao dịch thật"}</p>
+                    <p className={`font-headline font-bold text-sm ${formData.paymentMethod === "payos" ? "text-[#6FF7E8]" : "text-[#EAFAF8]"}`}>{publicPaymentMode === "payos" ? copy.payosTitle : "Sandbox · thanh toán mô phỏng"}</p>
+                    <p className="text-[10px] text-on-surface-variant/60 uppercase tracking-widest font-black">{publicPaymentMode === "payos" ? copy.payosDesc : "Không phát sinh giao dịch thật"}</p>
                   </div>
                 </div>
                 <span className={`text-[10px] font-black px-3 py-1 rounded-full tracking-tighter uppercase ${formData.paymentMethod === "payos" ? "bg-[#6FF7E8] text-[#003732] shadow-[0_0_10px_#6FF7E8]" : "bg-white/10 text-white/40"}`}>{copy.secureBadge}</span>
-              </label>
+              </label>}
 
               <label 
                 onClick={() => {

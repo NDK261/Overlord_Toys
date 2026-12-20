@@ -58,7 +58,7 @@ export default function AdminOrdersPage() {
             Transactions <span className="text-stroke-cyan opacity-50">Log</span>
           </h1>
           <p className="text-on-surface-variant text-sm mt-3 max-w-xl font-medium leading-relaxed">
-            Monitor incoming data streams. Validate payments and manage the distribution of physical artifacts to collectors.
+            Review laptop orders, payment status and delivery details.
           </p>
         </div>
       </div>
@@ -116,7 +116,7 @@ export default function AdminOrdersPage() {
                       </p>
                     </td>
                     <td className="px-6 py-5">
-                      <p className="text-sm font-black text-white uppercase tracking-tight">{order.customer_name || "Unknown Collector"}</p>
+                      <p className="text-sm font-black text-white uppercase tracking-tight">{order.customer_name || "Unknown customer"}</p>
                       <p className="text-[10px] text-on-surface-variant/60 font-mono">{order.customer_phone || "N/A"}</p>
                     </td>
                     <td className="px-6 py-5">

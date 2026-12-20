@@ -66,7 +66,7 @@ export default async function ProductDetailPage({
           </Link>
           <span className="ms text-[10px]">chevron_right</span>
           <Link href="/shop" className="hover:text-[#6FF7E8] transition-colors">
-            <LocalizedText en="Archives" vi="Cửa hàng" />
+            <LocalizedText en="Laptops" vi="Cửa hàng" />
           </Link>
           <span className="ms text-[10px]">chevron_right</span>
           <span className="text-[#6FF7E8]">{product.name}</span>
@@ -135,7 +135,7 @@ export default async function ProductDetailPage({
           ))}
         </section>
 
-        {/* --- RELATED ARTIFACTS --- */}
+        {/* --- RELATED LAPTOPS --- */}
         <PreferenceGate preference="productRecommendations">
           <section className="animate-fade-in-up">
             <div className="flex items-end justify-between mb-16 px-4">
@@ -149,7 +149,7 @@ export default async function ProductDetailPage({
                 <LocalizedText
                   as="h2"
                   className="text-3xl font-['Plus_Jakarta_Sans'] font-extrabold text-white"
-                  en="Recommended Archives"
+                  en="Similar laptops"
                   vi="Gợi ý cho bạn"
                 />
               </div>

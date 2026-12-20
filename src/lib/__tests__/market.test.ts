@@ -13,6 +13,7 @@ import { readFileSync } from "node:fs";
 import { rank } from "../ranking";
 const db = new PGlite();
 const buyer = randomUUID(),
+  admin = randomUUID(),
   v1 = randomUUID(),
   v2 = randomUUID(),
   v3 = randomUUID();
@@ -49,6 +50,7 @@ async function stock(id: string) {
 beforeAll(async () => {
   for (const f of ["local_fixture", "overlord_market", "laptop_seed"])
     await db.exec(readFileSync("supabase/" + f + ".sql", "utf8"));
+  await db.query("insert into profiles(id,role) values($1,'admin')", [admin]);
   for (const [idx, key] of [v1, v2, v3].entries())
     await db.query("update ol_vendors set owner_id=$1 where id=$2", [
       key,
@@ -85,6 +87,7 @@ describe("Overlord Laptop • PostgreSQL", () => {
       (await call("dashboard")).orders.map((o: any) => o.subtotal).sort(),
     ).toEqual([12500000, 18900000]);
     expect(await stock("O102")).toBe(2);
+    expect(await stock("O103")).toBe(4);
   });
   it("04 reprice aborts checkout", async () => {
     await call(
@@ -92,7 +95,11 @@ describe("Overlord Laptop • PostgreSQL", () => {
       { id: "O102", stock: 3, price: 12900000, warranty: 12, active: true },
       v2,
     );
+    await db.exec("savepoint reprice");
     await expect(order()).rejects.toThrow("PRICE_CHANGED");
+    await db.exec("rollback to savepoint reprice");
+    expect(await stock("O102")).toBe(3);
+    expect((await db.query("select id from orders")).rows).toHaveLength(0);
   });
   it("05 last unit", async () => {
     const items = [{ offer: "O105", price: 23900000, qty: 1 }];
@@ -126,19 +133,24 @@ describe("Overlord Laptop • PostgreSQL", () => {
       await call("pay", { order: o.id, result: "failure" });
     expect(await stock("O102")).toBe(3);
     expect(await stock("O103")).toBe(5);
+    expect((await call("dashboard")).orders.map((x: any) => [x.payment_state,x.state])).toEqual([["failed","cancelled"],["failed","cancelled"]]);
   });
   it("08 reject other seller", async () => {
     const o = await order();
     expect((await call("dashboard", {}, v1)).orders).toHaveLength(1);
+    await db.exec("savepoint forbidden_read");
+    await expect(call("detail", { order: o.id, vendor: "V02" }, v1)).rejects.toThrow("NOT_FOUND");
+    await db.exec("rollback to savepoint forbidden_read");
     await expect(
       call("advance", { order: o.id, vendor: "V02", state: "ready" }, v1),
     ).rejects.toThrow("NOT_FOUND");
   });
   it("09 suspension", async () => {
     await order();
-    await call("vendor", { vendor: "V02", active: false });
+    await call("vendor", { vendor: "V02", active: false }, admin);
     expect((await call("catalog"))[0].offers).toHaveLength(1);
     expect((await call("dashboard")).orders).toHaveLength(2);
+    expect((await call("dashboard")).orders.find((x: any) => x.vendor === "V02").items[0].price).toBe(12500000);
     await expect(call("offer", {}, v2)).rejects.toThrow("FORBIDDEN");
   });
   it("10 partial cancel twice", async () => {
@@ -147,6 +159,8 @@ describe("Overlord Laptop • PostgreSQL", () => {
       await call("cancel", { order: o.id, vendor: "V02" });
     expect(await stock("O102")).toBe(3);
     expect(await stock("O103")).toBe(4);
+    expect((await call("dashboard")).orders.find((x: any) => x.vendor === "V02").state).toBe("cancelled");
+    expect((await call("dashboard")).orders.find((x: any) => x.vendor === "V01").due).toBe(18900000);
   });
   it("11 expired", async () => {
     const o = await order("sandbox");
@@ -154,6 +168,7 @@ describe("Overlord Laptop • PostgreSQL", () => {
     await call("pay", { order: o.id, result: "success" });
     expect(await stock("O102")).toBe(3);
     expect((await call("dashboard")).orders[0].state).toBe("cancelled");
+    expect((await call("dashboard")).orders[0].payment_state).toBe("failed");
   });
   it("12 independent delivery", async () => {
     const o = await order("sandbox");
@@ -163,6 +178,7 @@ describe("Overlord Laptop • PostgreSQL", () => {
     expect(
       (await call("dashboard")).orders.map((x: any) => x.state).sort(),
     ).toEqual(["delivered", "ready"]);
+    expect((await call("dashboard")).orders.every((x: any) => x.payment_state === "paid")).toBe(true);
   });
   it("13 unique listing", async () => {
     const data = {
@@ -175,6 +191,22 @@ describe("Overlord Laptop • PostgreSQL", () => {
     expect((await call("catalog"))[0].offers[0].price).toBe(12400000);
     await expect(call("create", data, v3)).rejects.toThrow("DUPLICATE");
   });
+});
+it("admin-only actions reject a buyer", async () => {
+  await expect(call("vendor", { vendor: "V01", active: false })).rejects.toThrow("FORBIDDEN");
+});
+it("coupon allocation reconciles net due across seller parts", async () => {
+  const o = await call("checkout", {
+    method: "cod", items: pair, key: randomUUID(), name: "An", phone: "0900000000",
+    address: "Demo", discount: 50000, voucher: "OVERLORD50",
+  });
+  expect(o.total_price).toBe(31350000);
+  const result = await call("dashboard");
+  const net = result.orders.reduce((sum: number, part: any) => sum + part.net_amount, 0);
+  expect(net).toBe(o.total_price);
+  await call("cancel", { order: o.id, vendor: "V02" });
+  const remaining = (await call("dashboard")).orders.find((x: any) => x.vendor === "V01");
+  expect(remaining.due).toBe(remaining.net_amount);
 });
 it("14 budget and 50 models", async () => {
   expect((await call("dashboard")).models).toHaveLength(50);
@@ -210,7 +242,7 @@ it("23 hidden model and history", async () => {
   await order();
   const id = (await call("catalog"))[0].id;
   for (const hidden of [true, false]) {
-    await call("model", { id, hidden });
+    await call("model", { id, hidden }, admin);
     expect((await call("catalog")).some((x: any) => x.id === id)).toBe(!hidden);
     expect((await call("dashboard", {}, v2)).orders[0].items[0].price).toBe(
       12500000,

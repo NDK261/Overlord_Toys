@@ -1,5 +1,5 @@
 -- ==========================================
--- SQL BỔ SUNG CHO HỆ THỐNG OVERLORD TOYS
+-- SQL BỔ SUNG CHO HỆ THỐNG OVERLORD LAPTOP
 -- Copy và chạy các lệnh này trong Supabase SQL Editor
 -- ==========================================
 
@@ -19,7 +19,7 @@ BEGIN
   INSERT INTO public.profiles (id, full_name, role)
   VALUES (
     new.id, 
-    COALESCE(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', 'New Collector'), 
+    COALESCE(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', 'New Customer'),
     'user'
   );
   RETURN new;

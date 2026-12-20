@@ -4,12 +4,12 @@ import { useAccountSettings } from "@/hooks/useAccountSettings";
 
 const ACCOUNT_COPY = {
   en: {
-    eyebrow: "Collector Access // Secured",
+    eyebrow: "Overlord Laptop // Account",
     title: "My Account",
     personalTitle: "Personal Information",
-    personalDesc: "Manage your core vault identity and contact protocols.",
+    personalDesc: "Update your name, contact information and shipping address.",
     securityTitle: "Security Protocols",
-    securityDesc: "Strengthen your vault encryption with a new security key.",
+    securityDesc: "Change your password to protect your account.",
   },
   vi: {
     eyebrow: "Truy c\u1eadp t\u00e0i kho\u1ea3n // \u0110\u00e3 b\u1ea3o v\u1ec7",

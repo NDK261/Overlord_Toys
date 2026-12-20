@@ -129,7 +129,7 @@ export default function ProductForm({ initialData }: { initialData?: any }) {
         <div className="px-8 py-8 border-b border-white/5 bg-white/2">
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-[#6FF7E8] animate-pulse"></span>
-            <span className="text-[10px] font-black text-[#6FF7E8] uppercase tracking-[0.4em]">Neural Archive / Creation</span>
+            <span className="text-[10px] font-black text-[#6FF7E8] uppercase tracking-[0.4em]">Laptop catalog / Product details</span>
           </div>
           <h2 className="text-3xl font-black text-white font-headline tracking-tighter uppercase">
             Asset <span className="text-stroke-cyan opacity-50">Initialization</span>
@@ -159,18 +159,18 @@ export default function ProductForm({ initialData }: { initialData?: any }) {
                   defaultValue={initialData?.name}
                   name="name"
                   type="text"
-                  placeholder="Enter artifact name..."
+                  placeholder="Enter a laptop model…"
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/10 focus:ring-1 ring-[#6FF7E8]/50 focus:border-[#6FF7E8]/30 outline-none transition-all"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest ml-1">Neural Slug (Identity)</label>
+                <label className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest ml-1">Laptop URL slug</label>
                 <input
                   defaultValue={initialData?.slug}
                   name="slug"
                   type="text"
-                  placeholder="neon-overlord-gold"
+                  placeholder="atlas-study-14"
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono placeholder:text-white/10 focus:ring-1 ring-[#6FF7E8]/50 focus:border-[#6FF7E8]/30 outline-none transition-all"
                 />
               </div>
@@ -199,7 +199,7 @@ export default function ProductForm({ initialData }: { initialData?: any }) {
                   defaultValue={initialData?.description}
                   name="description"
                   rows={4}
-                  placeholder="Describe the artifact's essence..."
+                  placeholder="Describe the processor, graphics, memory and display…"
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/10 focus:ring-1 ring-[#6FF7E8]/50 focus:border-[#6FF7E8]/30 outline-none transition-all resize-none"
                 />
               </div>
@@ -242,7 +242,7 @@ export default function ProductForm({ initialData }: { initialData?: any }) {
                   onChange={(e) => setThumbnailUrl(e.target.value)}
                   name="thumbnail_url"
                   type="url"
-                  placeholder="https://visual-archive.ai/image.png"
+                  placeholder="/laptop-study.svg"
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/10 focus:ring-1 ring-[#6FF7E8]/50 focus:border-[#6FF7E8]/30 outline-none transition-all"
                 />
               </div>

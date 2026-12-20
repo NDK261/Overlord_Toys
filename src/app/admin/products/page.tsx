@@ -38,6 +38,7 @@ function AdminProductsContent() {
           *,
           categories (name, slug)
         `)
+        .not("laptop", "is", null)
         .order("created_at", { ascending: false });
 
       if (error) {
@@ -108,7 +109,7 @@ function AdminProductsContent() {
           <p className="text-on-surface-variant text-sm mt-3 max-w-xl font-medium leading-relaxed">
             {searchTerm
               ? `Showing ${visibleProducts.length} product records for "${searchTerm}".`
-              : "Manage your digital and physical artifacts. Add new items, update specifications, and monitor availability across the network."}
+              : "Manage laptop models, update specifications and check stock."}
           </p>
         </div>
         
