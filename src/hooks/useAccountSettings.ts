@@ -139,7 +139,7 @@ export function useAccountSettings() {
   }, [saveSettings]);
 
   return {
-    settings,
+    settings: process.env.NEXT_PUBLIC_SUPABASE_URL ? settings : {...settings,shopping:{...settings.shopping,language:"vi" as const}},
     loading: loading || userLoading,
     saveSettings,
     resetSettings,

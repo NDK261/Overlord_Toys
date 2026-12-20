@@ -4,6 +4,10 @@ import { createPublicServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminClient, verifyAdmin } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
+function specs(f:FormData){
+ const fields=['sku','brand','cpu','gpu','group','cpu_score','gpu_score','ram_gb','ssd_gb','battery_wh','weight_kg']
+ return Object.fromEntries(fields.map((k,i)=>[k,i<5?String(f.get(k)||'').trim():Number(f.get(k))]))
+}
 export async function createProduct(formData: FormData) {
   try {
     await verifyAdmin();
@@ -39,7 +43,7 @@ export async function createProduct(formData: FormData) {
           price,
           stock,
           category_id,
-          thumbnail_url,
+          thumbnail_url, laptop: specs(formData),
         },
       ])
       .select()
@@ -98,7 +102,7 @@ export async function updateProduct(id: string, formData: FormData) {
         price,
         stock,
         category_id,
-        thumbnail_url,
+        thumbnail_url, laptop: specs(formData),
       })
       .eq("id", id)
       .select()

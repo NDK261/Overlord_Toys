@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "OVERLORD TOYS | Premium Collector Artifacts",
-  description: "Premium figures, building sets & limited edition collectibles engineered for the modern curator.",
+  title: "OVERLORD LAPTOP | Laptop Marketplace",
+  description: "So sánh và chọn laptop theo nhu cầu.",
 };
 
 export default function RootLayout({

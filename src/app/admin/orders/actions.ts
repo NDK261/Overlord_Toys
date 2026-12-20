@@ -31,7 +31,7 @@ export async function updateOrderStatus(orderId: string, status: string) {
     
     const { data, error } = await supabase
       .from("orders")
-      .update({ status })
+      .update({ status }).is("request_key",null)
       .eq("id", orderId)
       .select()
       .single();

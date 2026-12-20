@@ -2,6 +2,9 @@
 // TypeScript types cho sản phẩm - ánh xạ với Supabase schema
 
 export interface Product {
+  laptop?:{sku:string;brand:string;cpu:string;gpu:string;cpu_score:number;gpu_score:number;ram_gb:number;ssd_gb:number;battery_wh:number;weight_kg:number;group:string}
+  offers?:{id:string;vendor:string;shop:string;price:number;stock:number;warranty:number}[]
+  shop?:string;modelId?:string;warranty?:number;
   id: string; // uuid
   name: string; // tên sản phẩm
   slug: string; // SEO-friendly URL

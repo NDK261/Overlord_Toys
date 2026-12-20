@@ -13,7 +13,7 @@ const CART_COPY = {
   en: {
     home: "Home",
     cart: "Cart",
-    title: "Vault Contents",
+    title: "Cart Contents",
     promoTitle: "System Broadcast: New Acquisition Detected",
     promoStart: "Apply code",
     promoFreeShip: "for Zero-Cost delivery",
@@ -21,10 +21,10 @@ const CART_COPY = {
     promoMinOrder: "for deployments over",
     claimReward: "Claim Reward",
     emptyTitle: "Your cart is empty",
-    emptyDesc: "Looks like you haven't added any artifacts to your cart yet.",
-    explore: "Explore Vault",
+    emptyDesc: "Looks like you haven't added any laptops to your cart yet.",
+    explore: "Explore Cart",
     each: "ea.",
-    clear: "Purge Vault",
+    clear: "Purge Cart",
     returnShop: "Return to Shop",
     rewards: "Rewards & Coupons",
     applied: "Applied",
@@ -32,7 +32,7 @@ const CART_COPY = {
     manual: "Manual Cipher",
     promoPlaceholder: "Enter Promo Code...",
     submit: "Submit",
-    available: "Available Artifacts",
+    available: "Available Laptops",
     min: "Min:",
     remove: "Remove",
     apply: "Apply",
@@ -40,7 +40,7 @@ const CART_COPY = {
       "Promotional suggestions are disabled in Settings. Manual promo codes still work.",
     receipt: "Order Receipt",
     subtotal: "Subtotal",
-    delivery: "Vault Delivery",
+    delivery: "Cart Delivery",
     free: "FREE",
     discount: "Floor Discount",
     final: "Final Clearance",
@@ -49,8 +49,8 @@ const CART_COPY = {
     checkoutOffline: "Checkout Offline",
     secure: "Encrypted Delivery Protocols Active",
     recentlyViewed: "Recently Viewed",
-    viewAll: "View All Artifacts",
-    artifact: "Artifact",
+    viewAll: "View All Laptops",
+    artifact: "Laptop",
   },
   vi: {
     home: "Trang chủ",
@@ -189,7 +189,7 @@ export default function CartPage() {
                       <Image src={item.product.thumbnail_url} alt={item.product.name} width={128} height={128} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     </Link>
                     <div className="flex-grow">
-                      <span className="text-[10px] font-label font-bold tracking-[0.2em] text-[#6FF7E8] uppercase font-mono">Artifact #{String(item.product.id).substring(0,4)}</span>
+                      <span className="text-[10px] font-label font-bold tracking-[0.2em] text-[#6FF7E8] uppercase font-mono">{item.product.shop} · BH {item.product.warranty} tháng</span>
                       <Link href={`/product/${item.product.slug}`}>
                         <h3 className="text-xl font-headline font-bold text-on-surface mt-1 group-hover:text-[#6FF7E8] transition-colors">{item.product.name}</h3>
                       </Link>

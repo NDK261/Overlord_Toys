@@ -12,7 +12,7 @@ import { Price } from "@/components/settings/Price";
 const CHECKOUT_COPY = {
   en: {
     loading: "Initializing Secure Protocol...",
-    emptyTitle: "No Artifacts Detected",
+    emptyTitle: "No Laptops Detected",
     emptyDesc: "Your acquisition queue is currently empty.",
     scanShop: "Scan Shop",
     eyebrow: "Security Level: Class A",
@@ -101,14 +101,15 @@ export default function CheckoutPage() {
   const { settings, loading: settingsLoading } = useAccountSettings();
   const copy = CHECKOUT_COPY[settings.shopping.language];
   const router = useRouter();
+  const [requestKey,setKey]=useState("");
   const [loading, setLoading] = useState(false);
   const [paymentTouched, setPaymentTouched] = useState(false);
 
   useEffect(() => {
-    if (cartLoaded && items.length === 0) {
+    if (cartLoaded && items.length === 0 && !loading) {
       router.push("/cart");
     }
-  }, [cartLoaded, items, router]);
+  }, [cartLoaded, items, router,loading]);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -163,18 +164,18 @@ export default function CheckoutPage() {
     }
 
     try {
-      const response = await fetch("/api/checkout", {
+      const key=requestKey||crypto.randomUUID();setKey(key);const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          items: items,
+          items: items,key,
           customerInfo: {
             name: formData.name,
             phone: formData.phone,
             email: formData.email,
             address: formData.address,
           },
-          paymentMethod: formData.paymentMethod,
+          paymentMethod: !process.env.NEXT_PUBLIC_SUPABASE_URL && formData.paymentMethod==="payos"?"sandbox":formData.paymentMethod,
           vouchers: appliedVouchers,
           notificationSettings: settings.notifications,
         }),
@@ -189,7 +190,7 @@ export default function CheckoutPage() {
         if (result.paymentUrl) {
           window.location.href = result.paymentUrl;
         } else {
-          router.push(`/success?orderId=${result.orderId}`);
+          clearCart();window.location.assign("/market");
         }
       } else {
         // Xử lý lỗi không phải JSON (VD: 500 HTML)
@@ -198,7 +199,7 @@ export default function CheckoutPage() {
         throw new Error(copy.systemError);
       }
     } catch (error: any) {
-      alert(error.message);
+      if(error.message.includes("Giá")||error.message.includes("kho"))setKey("");alert(error.message);
       setLoading(false);
     }
   };
@@ -211,7 +212,7 @@ export default function CheckoutPage() {
     );
   }
 
-  if (items.length === 0) {
+  if (items.length === 0 && !loading) {
     return (
       <div className="pt-20 pb-20 px-6 max-w-7xl mx-auto min-h-screen flex items-center justify-center">
         <div className="glass-card rounded-2xl border-white/10 p-8 text-center max-w-md w-full">
@@ -279,8 +280,8 @@ export default function CheckoutPage() {
                 <div className="flex-1 flex items-center gap-4">
                   <span className={`material-symbols-outlined text-3xl ${formData.paymentMethod === "payos" ? "text-[#6FF7E8]" : "text-white/40"}`}>payments</span>
                   <div>
-                    <p className={`font-headline font-bold text-sm ${formData.paymentMethod === "payos" ? "text-[#6FF7E8]" : "text-[#EAFAF8]"}`}>{copy.payosTitle}</p>
-                    <p className="text-[10px] text-on-surface-variant/60 uppercase tracking-widest font-black">{copy.payosDesc}</p>
+                    <p className={`font-headline font-bold text-sm ${formData.paymentMethod === "payos" ? "text-[#6FF7E8]" : "text-[#EAFAF8]"}`}>{process.env.NEXT_PUBLIC_SUPABASE_URL?copy.payosTitle:"Sandbox · thanh toán mô phỏng"}</p>
+                    <p className="text-[10px] text-on-surface-variant/60 uppercase tracking-widest font-black">{process.env.NEXT_PUBLIC_SUPABASE_URL?copy.payosDesc:"Không phát sinh giao dịch thật"}</p>
                   </div>
                 </div>
                 <span className={`text-[10px] font-black px-3 py-1 rounded-full tracking-tighter uppercase ${formData.paymentMethod === "payos" ? "bg-[#6FF7E8] text-[#003732] shadow-[0_0_10px_#6FF7E8]" : "bg-white/10 text-white/40"}`}>{copy.secureBadge}</span>

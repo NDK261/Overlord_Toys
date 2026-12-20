@@ -243,7 +243,7 @@ export default function ForgotPasswordPage() {
                   fontFamily: "Inter, sans-serif", fontSize: 11,
                   letterSpacing: "0.32em", fontWeight: 700, color: "#6FF7E8",
                   textAlign: "center"
-                }}>OVERLORD TOYS</p>
+                }}>OVERLORD LAPTOP</p>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, textAlign: "center" }}>
                   <h1 style={{

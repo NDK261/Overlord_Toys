@@ -10,8 +10,8 @@ export interface CartItem {
   quantity: number;
 }
 
-const CART_STORAGE_KEY = "toy_store_cart";
-const CART_UPDATED_EVENT = "toy_store_cart_updated";
+const CART_STORAGE_KEY = "overlord_laptop_cart";
+const CART_UPDATED_EVENT = "overlord_laptop_cart_updated";
 
 function parseCartItems(raw: string | null): CartItem[] {
   if (!raw) return [];
@@ -153,7 +153,7 @@ export function useCart() {
   }>({});
 
   useEffect(() => {
-    const saved = localStorage.getItem("toy_store_vouchers");
+    const saved = localStorage.getItem("overlord_laptop_vouchers");
     if (saved) {
       try {
         setAppliedVouchers(JSON.parse(saved));
@@ -212,7 +212,7 @@ export function useCart() {
       const next = { ...prev };
       if (voucher.type === "freeship") next.freeship = voucher.code;
       else next.discount = voucher.code;
-      localStorage.setItem("toy_store_vouchers", JSON.stringify(next));
+      localStorage.setItem("overlord_laptop_vouchers", JSON.stringify(next));
       return next;
     });
   }, [subtotal]);
@@ -221,7 +221,7 @@ export function useCart() {
     setAppliedVouchers((prev) => {
       const next = { ...prev };
       delete next[type];
-      localStorage.setItem("toy_store_vouchers", JSON.stringify(next));
+      localStorage.setItem("overlord_laptop_vouchers", JSON.stringify(next));
       return next;
     });
   }, []);

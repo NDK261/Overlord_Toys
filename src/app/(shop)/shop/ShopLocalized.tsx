@@ -12,13 +12,13 @@ const SHOP_COPY = {
     searchResults: "Search Results",
     allProducts: "All Products",
     showingSearch: (count: number, search: string) =>
-      `Showing ${count} artifacts for "${search}"`,
+      `Showing ${count} laptops for "${search}"`,
     showingAll: (count: number) =>
-      `Showing ${count} meticulously engineered artifacts`,
+      `Showing ${count} available laptops`,
     searchPlaceholder: "Search product name...",
     latestArrivals: "Latest Arrivals",
-    noMatching: "No Matching Artifacts",
-    noProducts: "No Artifacts Found",
+    noMatching: "No Matching Laptops",
+    noProducts: "No Laptops Found",
     tryAnother: "Try another product name",
     adjustFilters: "Adjust your scan protocols",
     inStock: "In Stock",

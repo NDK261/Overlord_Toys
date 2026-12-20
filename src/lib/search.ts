@@ -11,6 +11,7 @@ export type SearchableProduct = Pick<
 };
 
 const SYNONYM_GROUPS = [
+  ["laptop","may tinh xach tay","notebook"],["gaming","choi game"],["do hoa","creator","design"],["hoc tap","study"],["van phong","office"],
   [
     "toy",
     "toys",

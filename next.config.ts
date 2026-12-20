@@ -17,6 +17,7 @@ function getSupabaseImageHostname() {
 const supabaseImageHostname = getSupabaseImageHostname();
 
 const nextConfig: NextConfig = {
+  serverExternalPackages:["@electric-sql/pglite"], devIndicators:false, experimental:{cpus:2},
   images: {
     remotePatterns: [
       {

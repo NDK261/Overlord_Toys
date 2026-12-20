@@ -4,139 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useAccountSettings } from "@/hooks/useAccountSettings";
 
-const ABOUT_COPY = {
-  en: {
-    heroPrefix: "About",
-    heroBrand: "Overlord Toys",
-    heroText:
-      "Your trusted destination for premium toys and collectibles since 2020. We curate the extraordinary for those who refuse to settle for the common.",
-    missionEyebrow: "Our Mission",
-    missionTitle: "Built on Passion & Authenticity",
-    missionParagraphs: [
-      "What started as a private collection in 2020 evolved into a global sanctuary for enthusiasts. Overlord Toys was born from the frustration of finding genuine, high-tier collectibles in a sea of replicas.",
-      "We believe every artifact tells a story. Our team of expert curators travels across continents to secure exclusive partnerships with the world's most innovative toy manufacturers, ensuring every item in our vault is 100% authentic.",
-      "At the heart of Overlord is a community. We do not just sell toys; we foster a digital reliquary where collectors can connect, showcase, and celebrate the artistry behind high-end manufacturing.",
-    ],
-    stats: [
-      ["50,000+", "Happy Customers"],
-      ["10,000+", "Products"],
-      ["99.5%", "Satisfaction Rate"],
-      ["24/7", "Customer Support"],
-    ],
-    valuesTitle: "The Core Protocols",
-    valuesText:
-      "The principles that guide every acquisition and interaction in our ecosystem.",
-    values: [
-      {
-        icon: "verified",
-        title: "Quality First",
-        text: "Every piece undergoes a multi-point inspection. We only sell authentic, premium products from verified sources.",
-      },
-      {
-        icon: "group",
-        title: "Community",
-        text: "Built by collectors for collectors. We host exclusive events and build spaces for our vault members.",
-      },
-      {
-        icon: "biotech",
-        title: "Innovation",
-        text: "Access the latest tech-integrated toys and limited figures from globally renowned designers.",
-      },
-    ],
-    teamTitle: "Meet Our Team",
-    team: [
-      {
-        name: "Marcus Vane",
-        role: "Chief Curator & Founder",
-        text: "Oversees all artifact acquisitions and global manufacturer partnerships.",
-      },
-      {
-        name: "Elias Thorne",
-        role: "Exhibition Director",
-        text: "Designs the digital and physical gallery experiences for new releases.",
-      },
-      {
-        name: "Kai Satori",
-        role: "Head of Community",
-        text: "Manages collector relations and VIP membership protocols.",
-      },
-    ],
-    ctaTitle: "Ready to Start Your Collection?",
-    ctaText:
-      "Join the thousands of serious collectors who trust Overlord Toys for their next artifact.",
-    shopNow: "Shop Now",
-    viewJournal: "View Journal",
-  },
-  vi: {
-    heroPrefix: "Giới thiệu",
-    heroBrand: "Overlord Toys",
-    heroText:
-      "Điểm đến đáng tin cậy cho đồ chơi cao cấp và mô hình sưu tầm từ năm 2020. Chúng tôi tuyển chọn những sản phẩm khác biệt cho người yêu sưu tầm.",
-    missionEyebrow: "Sứ mệnh",
-    missionTitle: "Xây dựng từ đam mê và sự chân thật",
-    missionParagraphs: [
-      "Từ một bộ sưu tập cá nhân vào năm 2020, Overlord Toys dần trở thành nơi dành cho những người yêu đồ chơi và mô hình cao cấp. Dự án ra đời vì chúng tôi muốn người mua dễ tìm được sản phẩm thật, chất lượng tốt, thay vì phải lo lắng giữa rất nhiều hàng sao chép.",
-      "Mỗi món đồ đều có câu chuyện riêng. Đội ngũ tuyển chọn của chúng tôi tìm kiếm đối tác và nguồn hàng đáng tin cậy để bảo đảm sản phẩm trong cửa hàng có nguồn gốc rõ ràng.",
-      "Overlord Toys không chỉ bán đồ chơi. Chúng tôi muốn xây dựng một không gian để người sưu tầm kết nối, chia sẻ và trân trọng giá trị thiết kế phía sau từng sản phẩm.",
-    ],
-    stats: [
-      ["50.000+", "Khách hàng hài lòng"],
-      ["10.000+", "Sản phẩm"],
-      ["99,5%", "Mức độ hài lòng"],
-      ["24/7", "Hỗ trợ khách hàng"],
-    ],
-    valuesTitle: "Giá trị cốt lõi",
-    valuesText:
-      "Những nguyên tắc định hướng cách chúng tôi chọn sản phẩm và phục vụ khách hàng.",
-    values: [
-      {
-        icon: "verified",
-        title: "Chất lượng trước tiên",
-        text: "Mỗi sản phẩm đều được kiểm tra kỹ. Cửa hàng ưu tiên các mặt hàng chính hãng, cao cấp và có nguồn cung rõ ràng.",
-      },
-      {
-        icon: "group",
-        title: "Cộng đồng",
-        text: "Được xây dựng bởi người sưu tầm cho người sưu tầm. Chúng tôi tạo không gian để thành viên cùng khám phá và chia sẻ đam mê.",
-      },
-      {
-        icon: "biotech",
-        title: "Đổi mới",
-        text: "Cập nhật các mẫu đồ chơi công nghệ, mô hình giới hạn và sản phẩm đến từ những nhà thiết kế nổi bật.",
-      },
-    ],
-    teamTitle: "Đội ngũ của chúng tôi",
-    team: [
-      {
-        name: "Marcus Vane",
-        role: "Nhà sáng lập kiêm trưởng bộ phận tuyển chọn",
-        text: "Phụ trách lựa chọn sản phẩm và xây dựng quan hệ với nhà sản xuất.",
-      },
-      {
-        name: "Elias Thorne",
-        role: "Giám đốc trưng bày",
-        text: "Thiết kế trải nghiệm giới thiệu sản phẩm trên nền tảng số và tại các sự kiện.",
-      },
-      {
-        name: "Kai Satori",
-        role: "Trưởng bộ phận cộng đồng",
-        text: "Phụ trách quan hệ khách hàng và chương trình thành viên.",
-      },
-    ],
-    ctaTitle: "Sẵn sàng bắt đầu bộ sưu tập?",
-    ctaText:
-      "Tham gia cùng những người sưu tầm đang tin chọn Overlord Toys cho sản phẩm tiếp theo của họ.",
-    shopNow: "Mua sắm ngay",
-    viewJournal: "Xem nhật ký",
-  },
-};
-
-const TEAM_IMAGES = [
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuDv9eHtqzOE5yyw5zKt06N8bswrLqOaLPhuQHuUtoQRKck0bz96zsXhKttoIIpePlU7GhlFdz8wXaik-YS7e8jNWH9Enx8niwQjcqSmIdtNJ776xlifgPkH7vPG_Xr9t8BcR1ToMQm-rFtmRi4Il8NHoC617EtYlfDTr5nM5l61MYNutcdwxsV_WXwdGnLsN0Yfb5FDQiVHrz4dTUtsPms5F29HUMLiz4r9Ou0mD6hQMnWRoy1YlKWXWlVH9LyAADj5djHIy9FV4L0",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuDlrJktrfRXiZpVtzws5l7PZIwl5nHdHij7_4vOpF0tBzgTM8QtfaoWknaHdsYtDOjUtbAzff-ahjnzFkQrnPqMM4C2HjMtwWsOQdyVGfUIAoEmEMlp0oVoBNEYk-MkERyX5Cj7siM0AS2b7RRhmi6DDv1ucyd4Ug3Y4jRrRh1JxaZiO8R3_t1Qij7gGae2VwYmT_k01IczH8Ds2UpAdTG_H1ZIgVufmdRFZmOLQb8ZuciB3nZHuXhzV2z3-VIeOZ2egDy99JtnMuE",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuCmLuYiHRBcCII_FhzqoE2Kb9_QQp9pjtuhKoY2aX--b3gAUBCHJvKoHUTpRVdZZ_TsuH2Z-lXDEkRIA2Qv8E0FkN79oZX7g5DKdD4b3OZ7GamD8BwMA9tqeMdDzx-DJ2CyvccAR68dU3NavZnG7xsb9oquo3L_3fwwXt3wHRqGoWmF9xwl8g3Fqfx1xH-zNU9YXAV7YDjKjO9c-VnrvI7k1UZh00sEIE9UovkoVlkkRhdwpQy5AgrC17C1mOQfpLOlYK6g272SfTw",
-];
-
+const vi={
+ heroPrefix:'Về',heroBrand:'Overlord Laptop',heroText:'Chọn cấu hình theo nhu cầu. So giá và bảo hành giữa các nhà bán trên cùng một mẫu máy.',
+ missionEyebrow:'Sứ mệnh',missionTitle:'Mỗi cấu hình, một điểm so sánh',
+ missionParagraphs:['Overlord chuẩn hóa tên máy, CPU, GPU, RAM và ổ lưu trữ theo mã mẫu. Các nhà bán tự quản lý mức giá, bảo hành và số lượng còn hàng.','Bộ gợi ý ưu tiên tiêu chí khác nhau cho học tập, văn phòng, đồ họa và gaming. Chỉ máy nằm trong ngân sách và còn hàng mới được đề xuất.','Một lần đặt có thể gồm nhiều cửa hàng. Bạn theo dõi từng phần giao hàng độc lập trong Đơn mua.'],
+ stats:[['50','Mẫu laptop minh họa'],['3','Nhà bán'],['4','Nhu cầu'],['1','Giỏ hàng']],
+ valuesTitle:'Chọn máy có căn cứ',valuesText:'Thông số và giá dùng để minh họa quy trình mua bán.',
+ values:[{icon:'memory',title:'Cấu hình',text:'Xem bộ xử lý, đồ họa, pin và trọng lượng.'},{icon:'compare',title:'So giá',text:'Đối chiếu nhiều chào bán và thời hạn bảo hành.'},{icon:'local_shipping',title:'Giao hàng',text:'Theo dõi riêng trạng thái từng nhà bán.'}],
+ teamTitle:'Các nhà bán trong bản mẫu',team:['ByteHouse','GearHub','TechPort'].map(name=>({name,role:'Nhà bán lẻ',text:'Đăng bán theo mẫu máy chuẩn của sàn.'})),
+ ctaTitle:'Bắt đầu chọn laptop',ctaText:'Khám phá danh mục hoặc chọn nhu cầu và ngân sách.',shopNow:'Xem laptop',viewJournal:'Gợi ý cấu hình'}
+const ABOUT_COPY={vi,en:{...vi,heroPrefix:'About',heroText:'Compare laptop configurations, prices and warranties across retailers.',shopNow:'Shop laptops',viewJournal:'Laptop advisor'}}
+const TEAM_IMAGES=['/laptop-office.svg','/laptop-study.svg','/laptop-gaming.svg']
 export default function AboutPage() {
   const { settings } = useAccountSettings();
   const copy = ABOUT_COPY[settings.shopping.language];
@@ -176,8 +54,8 @@ export default function AboutPage() {
           </div>
           <div className="flex-1 w-full h-[500px] rounded-xl overflow-hidden relative group">
             <Image
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKFMCYqyn7YZakucL59jcTenIlafBSFeFOLRZd0cXBzqWBFQ0EenV1wtRFlwN9vZtuK6c4yr7ep5Py1-x0ejD117BMyKbHXd7F11b_8Wrx4H67GaCjN_p9PvL78vr8iDQqsNYVnTIVSYp3THcek6esUWBlf2z1Dafy_Ev2aaDj6pW0NPDvEa7b98eJnwN3dr8NtjooiSTuJhSXWawGgAddqU_HXLLCkt8dvIAqmLPu2j7V-OxCuXjey_k2K8HGBmJgHPpYOKH79Rw"
-              alt="Premium toy display"
+              src="/laptop-design.svg"
+              alt="Laptop"
               fill
               className="object-cover grayscale-[0.2] transition-transform duration-700 group-hover:scale-105"
             />
@@ -280,8 +158,8 @@ export default function AboutPage() {
         <div className="glass-card rounded-2xl p-10 md:p-16 relative overflow-hidden text-center border-white/10 border">
           <div className="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none">
             <Image
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6KotNnuU6nrPeLfDuEOeSBYh5DSu71UJt6jjjTQZF3Zd4wTbakXl4D2kDBHy3VbynCKZilo9tWdush8lIGCdYK6l8q3yxy3WFA0SQ8eSocMXS5l2ch__4ExpiEKqw4C4u1zomd7fQl5gqChuRvbKwXRuuAdu3LJvFAFHSxzsSWUDgGWjTkmRoBuoO1r3r7ilYkqG2NyjOczjhgypDtxpqQQj6IMmj3dgu7VUI_bMDnxR9LX3FOkmPXvSAYMtelErETCXdQl1I9U0"
-              alt="Action figure blur"
+              src="/laptop-design.svg"
+              alt="Laptop"
               fill
               className="object-cover"
             />
@@ -301,7 +179,7 @@ export default function AboutPage() {
                 {copy.shopNow}
               </Link>
               <button className="px-10 py-4 rounded-xl font-headline font-bold text-lg bg-white/5 border border-white/10 backdrop-blur hover:bg-white/10 transition-all">
-                {copy.viewJournal}
+                <Link href="/#advisor">{copy.viewJournal}</Link>
               </button>
             </div>
           </div>

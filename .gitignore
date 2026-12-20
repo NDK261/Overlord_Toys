@@ -34,6 +34,8 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+.overlord-pg/
+data/*.sqlite*
 
 # Vercel
 .vercel

@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 export async function middleware(request: NextRequest) {
+  if(!process.env.NEXT_PUBLIC_SUPABASE_URL)return NextResponse.redirect(new URL("/market",request.url))
   const response = NextResponse.next({
     request: {
       headers: request.headers,

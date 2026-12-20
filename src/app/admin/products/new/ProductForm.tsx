@@ -137,6 +137,10 @@ export default function ProductForm({ initialData }: { initialData?: any }) {
         </div>
 
         <form onSubmit={handleSubmit} className="p-8 space-y-8 bg-[#06151a]">
+<fieldset className="ol-panel"><legend>Cấu hình laptop chuẩn</legend><p>Giá bán và tồn giao dịch do từng nhà bán cập nhật trong mục Nhà bán.</p>
+<div className="ol-row">{Object.entries({sku:"SKU",brand:"Hãng",cpu:"CPU",gpu:"GPU",cpu_score:"Điểm CPU",gpu_score:"Điểm GPU",ram_gb:"RAM (GB)",ssd_gb:"SSD (GB)",battery_wh:"Pin (Wh)",weight_kg:"Khối lượng (kg)"}).map(([key,title])=><label key={key}>{title}<input className="block w-36" required name={key} defaultValue={initialData?.laptop?.[key]} type={['sku','brand','cpu','gpu'].includes(key)?'text':'number'} min="0" max={key.endsWith('score')?100:undefined} step={key==='weight_kg'?0.01:1}/></label>)}
+<select name="group" defaultValue={initialData?.laptop?.group}>{['study','office','design','gaming'].map(g=><option key={g}>{g}</option>)}</select>
+</div></fieldset>
           {error && (
             <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-xs font-bold uppercase tracking-widest">
               Synchronization Error: {error}

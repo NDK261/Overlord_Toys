@@ -28,7 +28,7 @@ export default function GlobalLoading() {
         {/* Chữ Loading */}
         <div className="space-y-3 text-center flex flex-col items-center">
           <h2 className="text-2xl font-['Plus_Jakarta_Sans'] font-bold tracking-[0.2em] uppercase text-transparent bg-clip-text bg-gradient-to-r from-[#6FF7E8] to-[#1F7EA1] animate-pulse">
-            OVERLORD TOYS
+            OVERLORD LAPTOP
           </h2>
           
           {/* Loading bar */}

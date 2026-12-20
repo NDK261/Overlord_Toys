@@ -5,8 +5,7 @@ import { useAccountSettings } from "@/hooks/useAccountSettings";
 
 const FOOTER_COPY = {
   en: {
-    tagline:
-      "Engineered for collectors who demand the highest tier of craftsmanship and rarity.",
+    tagline:"So sánh laptop theo cấu hình, nhu cầu và ngân sách.",
     navigation: "Navigation",
     shopAll: "Shop All",
     preOrders: "Pre-orders",
@@ -18,11 +17,10 @@ const FOOTER_COPY = {
     returns: "Returns",
     privacy: "Privacy",
     acceptedAssets: "Accepted Assets",
-    copyright: "\u00a9 2026 OVERLORD TOYS. ENGINEERED FOR COLLECTORS.",
+    copyright:"© 2026 OVERLORD LAPTOP • BABY CODER",
   },
   vi: {
-    tagline:
-      "D\u00e0nh cho nh\u00e0 s\u01b0u t\u1ea7m mu\u1ed1n s\u1ea3n ph\u1ea9m tinh x\u1ea3o, hi\u1ebfm v\u00e0 \u0111\u00e1ng gi\u00e1.",
+    tagline:"So sánh laptop theo cấu hình, nhu cầu và ngân sách.",
     navigation: "\u0110i\u1ec1u h\u01b0\u1edbng",
     shopAll: "T\u1ea5t c\u1ea3 s\u1ea3n ph\u1ea9m",
     preOrders: "\u0110\u1eb7t tr\u01b0\u1edbc",
@@ -34,7 +32,7 @@ const FOOTER_COPY = {
     returns: "\u0110\u1ed5i tr\u1ea3",
     privacy: "Ri\u00eang t\u01b0",
     acceptedAssets: "Thanh to\u00e1n h\u1ed7 tr\u1ee3",
-    copyright: "\u00a9 2026 OVERLORD TOYS. D\u00c0NH CHO NH\u00c0 S\u01afU T\u1ea6M.",
+    copyright:"© 2026 OVERLORD LAPTOP • BABY CODER",
   },
 };
 
@@ -46,7 +44,7 @@ export default function Footer() {
     <footer className="bg-[#06151a] grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-20 border-t border-white/5 w-full font-['Inter'] text-sm uppercase tracking-widest">
       <div className="space-y-6">
         <Link className="text-lg font-bold text-[#EAFAF8]" href="/">
-          OVERLORD TOYS
+          OVERLORD LAPTOP
         </Link>
         <p className="normal-case text-on-surface-variant tracking-normal max-w-xs">
           {copy.tagline}
@@ -72,18 +70,18 @@ export default function Footer() {
             </Link>
           </li>
           <li>
-            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/category/pre-orders">
-              {copy.preOrders}
+            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/#advisor">
+              Gợi ý
             </Link>
           </li>
           <li>
-            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/category/exclusives">
-              {copy.exclusives}
+            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/shop?category=gaming">
+              Gaming
             </Link>
           </li>
           <li>
-            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/category/new-arrivals">
-              {copy.newArrivals}
+            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/shop?category=study">
+              Học tập
             </Link>
           </li>
         </ul>
@@ -97,18 +95,18 @@ export default function Footer() {
             </Link>
           </li>
           <li>
-            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/shipping">
-              {copy.shipping}
+            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/market">
+              Theo dõi đơn
             </Link>
           </li>
           <li>
-            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/returns">
-              {copy.returns}
+            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/market">
+              Đơn mua
             </Link>
           </li>
           <li>
-            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/privacy">
-              {copy.privacy}
+            <Link className="text-[#EAFAF8]/40 hover:text-[#6FF7E8] transition-colors duration-200" href="/about">
+              Giới thiệu
             </Link>
           </li>
         </ul>

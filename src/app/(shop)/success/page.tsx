@@ -265,7 +265,7 @@ function SuccessContent() {
               {copy.trackOrder}
             </Link>
           </div>
-          <p className="text-[9px] text-on-surface-variant/30 uppercase font-black tracking-[0.4em] mt-10">Overlord Toys Global Relay Service</p>
+          <p className="text-[9px] text-on-surface-variant/30 uppercase font-black tracking-[0.4em] mt-10">Overlord Laptop Global Relay Service</p>
         </div>
       </div>
     </div>

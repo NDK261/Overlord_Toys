@@ -1,0 +1,132 @@
+-- Run after the existing Overlord products, categories, orders and order_items schemas.
+begin;
+alter table products add column if not exists laptop jsonb;
+create unique index if not exists laptop_sku on products ((laptop->>'sku')) where laptop is not null;
+create table if not exists ol_vendors(id text primary key, name text not null, owner_id uuid unique, active boolean default true not null);
+create table if not exists ol_offers(id text primary key default gen_random_uuid()::text, vendor text references ol_vendors not null, product_id uuid references products not null, price bigint check(price between 1000000 and 1000000000) not null, stock int check(stock between 0 and 9999) not null, warranty int check(warranty between 0 and 120) not null, active boolean default true not null, unique(vendor,product_id));
+alter table orders add column if not exists shipping_fee bigint default 0, add column if not exists discount_amount bigint default 0, add column if not exists voucher_code text, add column if not exists request_key uuid, add column if not exists request_body jsonb, add column if not exists pay_code bigint, add column if not exists expires_at timestamptz;
+create unique index if not exists ol_retry on orders(request_key);
+create unique index if not exists ol_pay on orders(pay_code);
+alter table order_items add column if not exists offer_id text references ol_offers,add column if not exists model_name text, add column if not exists warranty int;
+create table if not exists ol_parts(order_id uuid references orders, vendor text references ol_vendors, subtotal bigint not null, state text not null, refund bigint default 0,primary key(order_id,vendor));
+create table if not exists ol_log(id bigint generated always as identity primary key, actor uuid, action text, target text, happened timestamptz default now());
+alter table ol_vendors enable row level security;
+alter table ol_offers enable row level security;
+alter table ol_parts enable row level security;
+alter table ol_log enable row level security;
+revoke all on ol_vendors,ol_offers,ol_parts,ol_log from anon,authenticated;
+-- Existing public insert policies would bypass checkout. The server uses service_role.
+revoke insert,update,delete on orders,order_items from anon,authenticated;
+create or replace function public.ol_market(actor_id uuid, action_name text, payload jsonb)
+returns jsonb language plpgsql set search_path=public,pg_temp as $$
+declare
+ v text; shop text:=payload->>'vendor'; x jsonb; f ol_offers; ord orders; part ol_parts;
+ amount bigint:=0; qty int; method text:=payload->>'method'; oid uuid:=(payload->>'order')::uuid;
+ k uuid:=(payload->>'key')::uuid; state0 text; pid uuid; resp jsonb;
+begin
+ select id into v from ol_vendors where owner_id=actor_id and active;
+ -- Release reservations once, either on a request or a scheduled sweep.
+ for ord in select * from orders where request_key is not null and status='pending' and expires_at<=now() order by id for update loop
+  update ol_offers t set stock=t.stock+i.quantity from order_items i where i.order_id=ord.id and t.id=i.offer_id;
+  update ol_parts set state='cancelled' where order_id=ord.id;
+  update orders set status='cancelled' where id=ord.id;
+ end loop;
+ if action_name='catalog' then
+  return coalesce((select jsonb_agg(to_jsonb(p)||jsonb_build_object('offers',q.offers) order by p.laptop->>'sku') from products p cross join lateral (
+    select jsonb_agg(to_jsonb(o)||jsonb_build_object('shop',s.name) order by o.price,o.id) offers from ol_offers o join ol_vendors s on s.id=o.vendor
+    where o.product_id=p.id and o.active and s.active and o.stock>0
+  ) q where p.laptop is not null and coalesce(p.laptop->>'hidden','false')='false' and q.offers is not null),'[]');
+ elsif action_name='dashboard' then
+  return jsonb_build_object('vendor',v,
+   'models',(select jsonb_agg(jsonb_build_object('id',id,'name',name,'hidden',laptop->'hidden') order by name) from products where laptop is not null),
+   'vendors',(select jsonb_agg(jsonb_build_object('id',id,'name',name,'active',active) order by id) from ol_vendors),
+   'own',(select jsonb_agg(to_jsonb(o)||jsonb_build_object('name',p.name) order by p.name) from ol_offers o join products p on p.id=o.product_id where o.vendor=v),
+   'orders',(select jsonb_agg(to_jsonb(t)||jsonb_build_object('buyer',b.user_id=actor_id,'method',b.payment_method,'status',b.status,'shop',s.name,'recipient',b.customer_name,'address',b.customer_address,'phone',b.customer_phone,'total',case when b.user_id=actor_id then b.total_price end,'items',(select jsonb_agg(jsonb_build_object('name',i.model_name,'price',i.price,'qty',i.quantity,'months',i.warranty)) from order_items i join ol_offers o on o.id=i.offer_id where i.order_id=t.order_id and o.vendor=t.vendor)) order by b.created_at desc) from ol_parts t join orders b on b.id=t.order_id join ol_vendors s on s.id=t.vendor where b.user_id=actor_id or v=t.vendor));
+ elsif action_name='checkout' then
+  if actor_id is null or k is null or method not in ('cod','sandbox','payos') or coalesce(jsonb_array_length(payload->'items'),0) not between 1 and 100 then raise exception 'INVALID'; end if;
+  perform pg_advisory_xact_lock(hashtext(k::text));
+  select * into ord from orders where request_key=k;
+  if found then
+   if ord.user_id is distinct from actor_id or ord.request_body is distinct from payload then raise exception 'KEY_REUSED'; end if;
+   return to_jsonb(ord)||'{"retry":true}';
+  end if;
+  oid:=gen_random_uuid();
+  insert into orders(id,user_id,customer_name,customer_phone,customer_email,customer_address,total_price,status,payment_method,request_key,request_body,pay_code,expires_at,discount_amount,shipping_fee,voucher_code)
+  values(oid,actor_id,payload->>'name',payload->>'phone',payload->>'email',payload->>'address',1,case when method='cod' then 'processing' else 'pending' end,method,k,payload,case when method='payos' then (extract(epoch from clock_timestamp())*1000)::bigint end,now()+interval '15 min',coalesce((payload->>'discount')::bigint,0),0,payload->>'voucher');
+  for x in select value from jsonb_array_elements(payload->'items') order by value->>'offer' loop
+   qty:=(x->>'qty')::int;
+   select o.* into f from ol_offers o join ol_vendors s on s.id=o.vendor join products p on p.id=o.product_id where o.id=x->>'offer' and o.active and s.active and coalesce(p.laptop->>'hidden','false')='false' for update of o for share of s,p;
+   if not found or qty is null or qty not between 1 and 99 or f.stock<qty then raise exception 'OUT_OF_STOCK';end if;
+   if f.price is distinct from (x->>'price')::bigint then raise exception 'PRICE_CHANGED';end if;
+   if exists(select 1 from order_items where order_id=oid and offer_id=f.id) then raise exception 'INVALID';end if;
+   update ol_offers set stock=stock-qty where id=f.id;
+   insert into order_items(order_id,product_id,quantity,price,offer_id,model_name,warranty) select oid,p.id,qty,f.price,f.id,p.name,f.warranty from products p where id=f.product_id;
+   insert into ol_parts(order_id,vendor,subtotal,state) values(oid,f.vendor,qty*f.price,case when method='cod' then 'ready' else 'waiting' end)
+     on conflict(order_id,vendor) do update set subtotal=ol_parts.subtotal+excluded.subtotal;
+   amount:=amount+qty*f.price;
+  end loop;
+  update orders set total_price=amount-discount_amount where id=oid and discount_amount between 0 and amount-1 returning * into ord;
+  if not found then raise exception 'INVALID';end if;
+  resp:=to_jsonb(ord);
+ elsif action_name in ('pay','notify') then
+  if action_name='notify' then
+   select * into ord from orders where pay_code=(payload->>'code')::bigint and total_price=(payload->>'amount')::bigint and payment_method='payos' for update;
+  else
+   select * into ord from orders where id=oid and user_id=actor_id and payment_method='sandbox' for update;
+  end if;
+  if not found then raise exception 'NOT_FOUND'; end if;
+  if ord.status<>'pending' then return '{"changed":false}'; end if;
+  if payload->>'result'='success' then
+   update orders set status='paid' where id=ord.id;
+   update ol_parts set state='ready' where order_id=ord.id;
+  else
+   update ol_offers t set stock=t.stock+i.quantity from order_items i where i.order_id=ord.id and t.id=i.offer_id;
+   update orders set status='cancelled' where id=ord.id;
+   update ol_parts set state='cancelled' where order_id=ord.id;
+  end if;
+  resp:=jsonb_build_object('changed',true,'id',ord.id);
+ elsif action_name in ('cancel','advance') then
+  select * into ord from orders where id=oid for update;
+  select * into part from ol_parts where order_id=oid and vendor=shop for update;
+  if not found or actor_id is null then raise exception 'NOT_FOUND';end if;
+  if action_name='cancel' then
+   if ord.user_id is distinct from actor_id then raise exception 'NOT_FOUND';end if;
+   if part.state='cancelled' then return '{}';end if;
+   if part.state<>'ready' or ord.payment_method='payos' then raise exception 'LOCKED';end if;
+   update ol_offers t set stock=t.stock+i.quantity from order_items i where i.order_id=oid and t.vendor=shop and t.id=i.offer_id;
+   update ol_parts set state='cancelled',refund=case when ord.payment_method='sandbox' then floor(subtotal::numeric*ord.total_price/(ord.total_price+ord.discount_amount)) else 0 end where order_id=oid and vendor=shop;
+  else
+   if v is distinct from shop then raise exception 'NOT_FOUND';end if;
+   state0:=case part.state when 'ready' then 'confirmed' when 'confirmed' then 'shipped' when 'shipped' then 'delivered' end;
+   if state0 is null or part.state is distinct from payload->>'state' then raise exception 'LOCKED';end if;
+   update ol_parts set state=state0 where order_id=oid and vendor=shop;
+  end if;
+  if not exists(select 1 from ol_parts where order_id=oid and state<>'cancelled') then
+    update orders set status='cancelled' where id=oid;
+  elsif not exists(select 1 from ol_parts where order_id=oid and state not in ('cancelled','delivered')) then
+    update orders set status='delivered' where id=oid;
+  end if;
+ elsif action_name in ('create','offer') then
+  if v is null then raise exception 'FORBIDDEN';end if;
+  if action_name='create' then
+   pid:=(payload->>'product')::uuid;
+   if not exists(select 1 from products where id=pid and laptop is not null) then raise exception 'NOT_FOUND';end if;
+   insert into ol_offers(vendor,product_id,price,stock,warranty) values(v,pid,(payload->>'price')::bigint,(payload->>'stock')::int,(payload->>'warranty')::int) on conflict do nothing;
+   if not found then raise exception 'DUPLICATE';end if;
+  else
+   update ol_offers set price=(payload->>'price')::bigint,stock=(payload->>'stock')::int,warranty=(payload->>'warranty')::int,active=(payload->>'active')::boolean where id=payload->>'id' and vendor=v;
+   if not found then raise exception 'NOT_FOUND';end if;
+  end if;
+ elsif action_name='vendor' then
+  update ol_vendors set active=(payload->>'active')::boolean where id=shop;
+ elsif action_name='model' then
+  update products set laptop=jsonb_set(laptop,'{hidden}',payload->'hidden') where id=(payload->>'id')::uuid and laptop is not null;
+ elsif action_name='audit' then
+  return coalesce((select jsonb_agg(t) from (select * from ol_log order by id desc limit 30)t),'[]');
+ else raise exception 'INVALID'; end if;
+ insert into ol_log(actor,action,target) values(actor_id,action_name,coalesce(oid::text,shop,payload->>'id',payload->>'product'));
+ return coalesce(resp,'{}');
+end $$;
+revoke all on function public.ol_market(uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.ol_market(uuid,text,jsonb) to service_role;
+commit;

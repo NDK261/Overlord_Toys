@@ -30,6 +30,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <span className={`material-symbols-outlined ${pathname !== "/admin" && 'group-hover:text-cyan-400'}`}>dashboard</span>
             <span className="font-headline tracking-wide text-sm">Dashboard</span>
           </Link>
+          <Link className="block px-8 py-4 text-teal-200" href="/market">Nhà bán & đơn con</Link>
           <Link href="/admin/products" className={`${pathname?.includes("/admin/products") ? 'text-cyan-300 font-bold border-r-2 border-cyan-400 bg-[#28373d]/20' : 'text-on-surface/70 hover:bg-[#28373d]/40 group'} flex items-center gap-4 px-8 py-4 transition-all duration-300`}>
             <span className={`material-symbols-outlined ${!pathname?.includes("/admin/products") && 'group-hover:text-cyan-400'}`}>inventory_2</span>
             <span className="font-headline tracking-wide text-sm">Products</span>

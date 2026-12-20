@@ -9,7 +9,7 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
  * Tận dụng @supabase/ssr để quản lý session thông qua Cookies.
  */
 export function createPublicServerSupabaseClient() {
-  return createServerClient(supabaseUrl, supabaseAnonKey, {
+  return createServerClient(supabaseUrl || "http://127.0.0.1:54321", supabaseAnonKey || "local-only", {
     cookies: {
       async getAll() {
         const cookieStore = await cookies();
