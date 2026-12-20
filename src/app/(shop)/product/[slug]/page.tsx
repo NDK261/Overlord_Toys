@@ -79,7 +79,7 @@ export default async function ProductDetailPage({
             <div className="relative">
               {/* Decorative Elements */}
               <div className="absolute -top-12 -left-12 w-64 h-64 bg-[#6FF7E8]/5 rounded-full blur-[100px] pointer-events-none" />
-              <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-[#1F7EA1]/5 rounded-full blur-[100px] pointer-events-none" />
+              <div className="absolute -bottom-12 right-0 lg:-right-12 w-64 h-64 bg-[#1F7EA1]/5 rounded-full blur-[100px] pointer-events-none" />
 
               <ImageGallery product={product} />
             </div>

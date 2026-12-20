@@ -163,7 +163,7 @@ export default function CartPage() {
 
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         {/* LEFT COLUMN: Cart Items */}
-        <div className="lg:w-[65%] flex flex-col gap-8">
+        <div className="w-full min-w-0 lg:w-[65%] flex flex-col gap-8">
           <div className="glass-card overflow-hidden">
             <div className="p-6 md:p-8 space-y-8">
               {items.length === 0 ? (
@@ -181,14 +181,14 @@ export default function CartPage() {
                     <Link href={`/product/${item.product.slug}`} className="w-32 h-32 rounded-xl overflow-hidden bg-surface-container-low flex-shrink-0 border border-outline-variant/10 group-hover:border-primary-container/30 transition-colors block shadow-[0_4px_12px_rgba(0,0,0,0.3)]">
                       <Image src={item.product.thumbnail_url} alt={item.product.name} width={128} height={128} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     </Link>
-                    <div className="flex-grow">
+                    <div className="min-w-0 max-w-full flex-grow break-words">
                       <span className="text-[10px] font-label font-bold tracking-[0.2em] text-[#6FF7E8] uppercase font-mono">{item.product.shop} · BH {item.product.warranty} tháng</span>
                       <Link href={`/product/${item.product.slug}`}>
                         <h3 className="text-xl font-headline font-bold text-on-surface mt-1 group-hover:text-[#6FF7E8] transition-colors">{item.product.name}</h3>
                       </Link>
                       <p className="text-sm text-on-surface-variant/80 mt-1 line-clamp-1">{item.product.description}</p>
                     </div>
-                    <div className="flex items-center gap-8 w-full md:w-auto justify-between md:justify-end">
+                    <div className="flex flex-wrap items-center gap-3 md:gap-8 w-full md:w-auto justify-between md:justify-end">
                       <div className="flex flex-col items-center gap-1">
                         <div className="flex items-center bg-surface-container-highest/50 rounded-full border border-outline-variant/20 px-3 py-1">
                           <button onClick={() => updateQuantity(item.product.id, Math.max(1, item.quantity - 1))} className="material-symbols-outlined text-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">remove</button>
